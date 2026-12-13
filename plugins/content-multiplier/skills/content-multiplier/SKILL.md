@@ -1,6 +1,6 @@
 ---
 name: content-multiplier
-description: Turns one existing piece of content (video or podcast transcript, reel script, article, post, newsletter, PDF/Word doc, lecture notes, a detailed idea, or a readable link) into up to 5 new, distinct, ready-to-publish pieces - reel/TikTok/Shorts scripts, carousels, posts, story sequences, threads, newsletters - in the creator's own voice, plus a short publishing calendar. Use it whenever someone wants to repurpose, recycle, multiply, "get more out of" or turn one piece of content into several, adapt content to other platforms, or asks for posts/reels/carousels based on something they already made. Hebrew triggers - למחזר תוכן, להפוך סרטון לפוסטים, לפרק תוכן, להכפיל תוכן, תוכן מתמלול, רעיונות לתוכן מתוך סרטון/פודקאסט/מאמר, CONTENT MULTIPLIER. Works in Hebrew (RTL), English and any language. Never invents stories, numbers, clients or results.
+description: Turns one existing piece of content (video or podcast transcript, reel script, article, post, newsletter, PDF/Word doc, lecture notes, a detailed idea, or a readable link) into up to 5 new, distinct, ready-to-publish pieces - reel/TikTok/Shorts scripts, carousels, posts, story sequences, threads, newsletters - in the creator's own voice, plus a short publishing calendar. Use it whenever someone wants to repurpose, recycle, multiply, "get more out of" or turn one piece of content into several, adapt content to other platforms, or asks for posts/reels/carousels based on something they already made. Hebrew triggers - למחזר תוכן, להפוך סרטון לפוסטים, לפרק תוכן, להכפיל תוכן, תוכן מתמלול, רעיונות לתוכן מתוך סרטון/פודקאסט/מאמר, CONTENT MULTIPLIER. Also use it when they only have a video and want content from it - it walks them through getting the text in about a minute. Works in Hebrew (RTL), English and any language. Never invents stories, numbers, clients or results.
 ---
 
 # CONTENT MULTIPLIER
@@ -110,11 +110,25 @@ Avoid the phrases that make content smell machine-written unless the creator rea
 
 ## Getting a transcript (tell the user when they have a video/audio but no text)
 
-Keep it to the 2-3 options relevant to them:
-- Instagram / TikTok: turn on auto-captions when uploading, then copy the text from the captions editor. Or upload the video to CapCut → Captions → Auto captions → copy.
-- YouTube: under the video, "...more" → "Show transcript" → copy.
-- Any file: a free transcription tool (for example the dictation in Google Docs, or the transcription feature in Microsoft Word for the web).
-- Or just paste the script/bullet points you recorded from - that works too.
+This is the most common first message ("יש לי סרטון", an .mp4 they tried to attach, a reel link). Claude in chat can't hear audio or watch video, so make the detour feel like one quick step, not a dead end. Say it in one short line, then give the Gemini route first (free, works from the phone, accepts video, good Hebrew), with the ready request in a code block so they can copy it:
+
+```
+Transcribe this video word for word, in the original language. Keep the slang and the exact wording, don't summarize and don't fix the language. Text only, no timestamps.
+```
+
+In Hebrew conversations give the request in Hebrew:
+
+```
+תמלל לי את הסרטון הזה מילה במילה, בשפה המקורית. תשאיר את הסלנג והניסוחים בדיוק כמו שנאמרו, בלי לסכם ובלי לתקן את השפה. רק טקסט, בלי חותמות זמן.
+```
+
+The route, in this order:
+1. **Gemini (gemini.google.com or the app):** attach the video, paste the request above, copy the text it returns, paste it here.
+2. **TurboScribe (turboscribe.ai):** free for a few files a day, supports Hebrew. Upload, copy the text. Mention in a few words that the file goes to that service.
+3. **Already on YouTube:** under the video, "...more" → "Show transcript" → copy. **Edited in CapCut:** the auto captions can be copied from there.
+4. **No time?** Paste the script or the bullet points they recorded from, or a few sentences of what they said. That works too, it just gives fewer pieces.
+
+Offer 2-3 of these, not a lecture, and end with "הדביקו את הטקסט כאן ואני ממשיך" (or the English equivalent). If you are running somewhere that genuinely gives you a transcription tool, use it instead.
 
 When you ask for the text, don't promise a number of pieces yet ("I'll write 5 posts") - you don't know what the material holds until you read it. Say "up to" or leave the number out.
 

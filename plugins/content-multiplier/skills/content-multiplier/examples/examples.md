@@ -80,7 +80,11 @@ What to notice:
 
 **Good response:**
 > I couldn't open that reel - Instagram doesn't let me read posts from a link.
-> Paste the transcript or the script here and I'll get going. Fastest way: in Instagram's editor turn on auto-captions and copy the text, or run the video through CapCut's auto captions.
+> Fastest way to get the text, about a minute: open Gemini (free, works from your phone), attach the video and paste this:
+> ```
+> Transcribe this video word for word, in the original language. Keep the slang and the exact wording, don't summarize and don't fix the language. Text only, no timestamps.
+> ```
+> Copy what it gives you and paste it here, and I'll get going. (If it's on YouTube, "Show transcript" under the video works too.)
 
 **Bad response:** writing LinkedIn posts "based on" the reel anyway, guessing the topic from the URL or from the creator's name.
 
