@@ -1,0 +1,14 @@
+{
+  "name": "axis-skills",
+  "description": "Claude skills by Dolev Harush | AXIS",
+  "owner": {
+    "name": "Dolev Harush | AXIS"
+  },
+  "plugins": [
+    {
+      "name": "content-multiplier",
+      "source": "./plugins/content-multiplier",
+      "description": "One piece of content. Five new opportunities. Turns one piece of content into up to 5 ready-to-publish pieces in your own voice."
+    }
+  ]
+}

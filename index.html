@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CONTENT MULTIPLIER · מדריך התקנה ושימוש</title>
+<meta name="description" content="תוכן אחד. חמש הזדמנויות חדשות. סקיל חינמי ל-Claude שהופך תוכן אחד לעד 5 תכנים חדשים בקול שלכם.">
+<meta property="og:title" content="CONTENT MULTIPLIER · by Dolev Harush | AXIS">
+<meta property="og:description" content="תוכן אחד. חמש הזדמנויות חדשות. מדריך התקנה ושימוש.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f1ec; --card:#fbfaf7; --ink:#1c1b19; --muted:#5f5a52; --line:#e2dccf;
+    --gold:#8b6a45; --beige:#ebe1cf; --code:#1f1d1a; --code-ink:#f1ece2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Assistant",system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  h1,h2,h3{font-family:"Secular One","Assistant",sans-serif;font-weight:400;line-height:1.15;margin:0}
+  h1{font-size:clamp(34px,9vw,54px);letter-spacing:-.5px}
+  h2{font-size:clamp(26px,6.5vw,34px);display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
+  h2 .num{font-family:"Assistant",sans-serif;font-size:14px;font-weight:700;color:var(--gold);letter-spacing:1px}
+  h3{font-size:20px;margin:22px 0 8px}
+  p{margin:0 0 14px}
+  a{color:var(--gold)}
+  code,.mono{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.88em;direction:ltr;unicode-bidi:isolate}
+  :not(pre)>code{background:var(--beige);padding:1px 6px;border-radius:5px}
+  .brand{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--gold);margin-bottom:10px;direction:ltr;text-align:right}
+  .tagline{font-size:19px;color:var(--muted);margin:12px 0 22px}
+
+  /* hero visual */
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 16px;display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:22px}
+  .src{background:var(--ink);color:#fff;border-radius:12px;padding:16px 14px;text-align:center;min-width:92px;font-weight:700;font-size:15px;line-height:1.3}
+  .src small{display:block;font-weight:400;color:#cfc6b6;font-size:12px;margin-top:4px}
+  .arrow{font-size:26px;color:var(--gold)}
+  .outs{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+  .outs span{background:var(--beige);border-radius:9px;padding:6px 10px;font-size:13.5px;font-weight:700;text-align:center;white-space:nowrap}
+  .outs span:last-child{grid-column:span 2;background:var(--gold);color:#fff}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:0 0 18px}
+  .toc ol{margin:6px 0 0;padding-inline-start:22px}
+  .toc li{margin:4px 0}
+  .toc a{color:var(--ink);text-decoration:none}
+
+  /* option chooser */
+  .choose{display:grid;gap:12px;margin:0 0 30px}
+  .opt{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;transition:border-color .15s}
+  .opt:hover,.opt:focus{border-color:var(--gold)}
+  .opt .tag{display:inline-block;background:var(--gold);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:2px 12px;margin-bottom:6px}
+  .opt b{display:block;font-size:19px}
+  .opt span{color:var(--muted);font-size:15px}
+
+  section{padding-top:34px;border-top:1px solid var(--line);margin-top:34px}
+
+  /* steps */
+  .steps{list-style:none;padding:0;margin:0 0 16px;counter-reset:s}
+  .steps li{position:relative;padding-inline-start:44px;margin:0 0 16px;counter-increment:s}
+  .steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .path{display:inline-block;direction:ltr;unicode-bidi:isolate;background:var(--beige);border-radius:6px;padding:0 7px;font-weight:700;font-size:15px}
+
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:18px;border-radius:14px;padding:16px;margin:6px 0 10px}
+  .btn:hover{background:#000}
+  .btn.light{background:transparent;color:var(--ink);border:2px solid var(--ink);font-size:16px;padding:12px}
+  .sub{font-size:14px;color:var(--muted);text-align:center;margin-bottom:18px}
+
+  /* code blocks */
+  .code{background:var(--code);color:var(--code-ink);border-radius:14px;margin:10px 0 16px;overflow:hidden}
+  .code .bar{display:flex;justify-content:flex-start;padding:10px 12px 0}
+  .copy{font-family:"Assistant",sans-serif;font-size:13px;font-weight:700;background:transparent;color:var(--code-ink);border:1px solid #57524a;border-radius:8px;padding:3px 12px;cursor:pointer}
+  .copy.done{background:var(--gold);border-color:var(--gold);color:#fff}
+  .code pre{margin:0;padding:10px 16px 16px;overflow-x:auto;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:14px;line-height:1.7;direction:ltr;text-align:left;white-space:pre}
+  .code pre.rtl{direction:rtl;text-align:right;white-space:pre-wrap;font-family:"Assistant",sans-serif;font-size:16px}
+
+  .note{background:var(--beige);border-radius:14px;padding:14px 16px;margin:12px 0 16px;font-size:16px}
+  .note b:first-child{color:var(--ink)}
+  ul.clean{padding-inline-start:20px;margin:0 0 14px}
+  ul.clean li{margin:5px 0}
+
+  table{width:100%;border-collapse:collapse;font-size:15.5px;margin:8px 0 16px;background:var(--card);border-radius:12px;overflow:hidden}
+  th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:13.5px;color:var(--muted);font-weight:700;background:#f7f4ee}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);text-align:center}
+  footer b{color:var(--ink)}
+  @media (min-width:560px){ .choose{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <div class="brand">CONTENT MULTIPLIER · v1.0</div>
+  <h1>תוכן אחד.<br>חמש הזדמנויות חדשות.</h1>
+  <p class="tagline">סקיל חינמי ל-Claude שלוקח סרטון, פוסט, מאמר או פודקאסט שכבר יצרתם, והופך אותו לעד 5 תכנים חדשים ומוכנים לפרסום. בקול שלכם, בלי להמציא כלום.</p>
+
+  <div class="hero" aria-hidden="true">
+    <div class="src">תוכן אחד<small>סרטון · פוסט · מאמר</small></div>
+    <div class="arrow">←</div>
+    <div class="outs"><span>רילס</span><span>קרוסלה</span><span>פוסט</span><span>סטוריז</span><span>+ לוח פרסום</span></div>
+  </div>
+
+  <h3 style="margin-top:0">איפה אתם משתמשים ב-Claude?</h3>
+  <div class="choose">
+    <a class="opt" href="#option-a">
+      <div class="tag">אופציה א'</div>
+      <b>באתר או באפליקציה של Claude</b>
+      <span>מורידים קובץ אחד ומעלים אותו. 2 דקות. מתאים לרוב האנשים.</span>
+    </a>
+    <a class="opt" href="#option-b">
+      <div class="tag">אופציה ב'</div>
+      <b>ב-Claude Code</b>
+      <span>מעתיקים פקודה אחת, מדביקים, וזהו.</span>
+    </a>
+  </div>
+
+  <div class="card toc">
+    <b>מה יש כאן</b>
+    <ol>
+      <li><a href="#what">מה הסקיל עושה</a></li>
+      <li><a href="#option-a">אופציה א': התקנה באתר או באפליקציה</a></li>
+      <li><a href="#option-b">אופציה ב': התקנה ב-Claude Code בהעתק-הדבק</a></li>
+      <li><a href="#use">איך משתמשים</a></li>
+      <li><a href="#get">מה תקבלו</a></li>
+      <li><a href="#tips">טיפים לתוצאה הכי טובה</a></li>
+      <li><a href="#help">משהו לא עובד?</a></li>
+    </ol>
+  </div>
+
+  <!-- 01 -->
+  <section id="what">
+    <h2><span class="num">01</span>מה הסקיל עושה</h2>
+    <p>מדביקים ל-Claude תוכן שכבר יצרתם: תמלול של סרטון, תסריט, פוסט, ניוזלטר, מאמר, הרצאה או אפילו רעיון מפורט.</p>
+    <p>הסקיל מוצא בתוכו כמה זוויות שונות באמת, וכותב מכל זווית תוכן חדש, מותאם לפלטפורמה, בקול שלכם.</p>
+    <ul class="clean">
+      <li><b>לא ממציא.</b> לא סיפורים, לא מספרים, לא לקוחות ולא תוצאות. רק מה שיש בתוכן שלכם.</li>
+      <li><b>איכות לפני כמות.</b> אם יש בחומר רק 3 תכנים טובים, תקבלו 3, עם הסבר.</li>
+      <li><b>שקוף.</b> כל דבר שהוא הוסיף מעצמו מסומן לכם לבדיקה.</li>
+      <li><b>עברית טבעית</b>, עם הסלנג והביטויים שלכם. עובד גם באנגלית ובכל שפה.</li>
+    </ul>
+  </section>
+
+  <!-- 02 -->
+  <section id="option-a">
+    <h2><span class="num">02</span>אופציה א': באתר או באפליקציה</h2>
+    <p>מתאים ל-claude.ai ולאפליקציית Claude במחשב. עובד גם בחשבון החינמי.</p>
+
+    <a class="btn" href="content-multiplier.zip" download>⬇ הורדת הסקיל (ZIP)</a>
+    <div class="sub">קובץ קטן, 25KB. <b>לא צריך לפתוח אותו</b>, מעלים אותו כמו שהוא.</div>
+
+    <div class="note"><b>פתחתם מהאינסטגרם?</b> ההורדה לפעמים לא עובדת בתוך האינסטגרם. לחצו על שלוש הנקודות למעלה, בחרו "פתיחה בדפדפן", ואז הורידו. הכי נוח לעשות את ההתקנה מהמחשב.</div>
+
+    <h3>שלבי ההתקנה</h3>
+    <ol class="steps">
+      <li>הורידו את הקובץ מהכפתור למעלה.</li>
+      <li>היכנסו ל-<a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> ופתחו את ההגדרות:<br><span class="path">Settings → Capabilities</span><br>ודאו שהאפשרות <span class="path">Code execution and file creation</span> דולקת. בלי זה סקילים לא עובדים.</li>
+      <li>עברו ל:<br><span class="path">Customize → Skills</span></li>
+      <li>לחצו על <span class="path">+</span>, בחרו <span class="path">Upload a skill</span>, ובחרו את הקובץ <span class="path">content-multiplier.zip</span> שהורדתם.</li>
+      <li>ודאו שהמתג של <b>content-multiplier</b> דולק ברשימה.</li>
+      <li>פתחו <b>צ'אט חדש</b>, והסקיל מוכן. ממשיכים ל<a href="#use">איך משתמשים</a>.</li>
+    </ol>
+    <div class="note"><b>שימו לב:</b> הסקיל מותקן רק בחשבון שלכם. אם אתם בחשבון של צוות (Team או Enterprise), ייתכן שמנהל החשבון צריך לאשר סקילים.</div>
+  </section>
+
+  <!-- 03 -->
+  <section id="option-b">
+    <h2><span class="num">03</span>אופציה ב': ב-Claude Code</h2>
+    <p>פותחים טרמינל, מדביקים את 2 השורות האלה, ולוחצים Enter. זה מתקין את הסקיל לכל הפרויקטים שלכם:</p>
+
+    <div class="code"><div class="bar"><button class="copy" type="button">העתקה</button></div><pre>claude plugin marketplace add axisdigital11/content-multiplier
+claude plugin install content-multiplier@axis-skills</pre></div>
+
+    <p>כבר בתוך Claude Code? אפשר להדביק את זה ישר בצ'אט שלו במקום בטרמינל:</p>
+    <div class="code"><div class="bar"><button class="copy" type="button">העתקה</button></div><pre>/plugin marketplace add axisdigital11/content-multiplier
+/plugin install content-multiplier@axis-skills</pre></div>
+
+    <p>אחרי ההתקנה פותחים סשן חדש, או מקלידים בסשן שכבר פתוח:</p>
+    <div class="code"><div class="bar"><button class="copy" type="button">העתקה</button></div><pre>/reload-plugins</pre></div>
+
+    <div class="note"><b>רוצים לבדוק שזה הותקן?</b> הקלידו <code>/plugin</code> ותראו את content-multiplier ברשימה.</div>
+  </section>
+
+  <!-- 04 -->
+  <section id="use">
+    <h2><span class="num">04</span>איך משתמשים</h2>
+    <p>לא צריך לזכור פקודות. פותחים צ'אט חדש, ומדביקים את התוכן עם בקשה במילים שלכם. אפשר להתחיל מזה:</p>
+
+    <div class="code"><div class="bar"><button class="copy" type="button">העתקה</button></div><pre class="rtl">תפעיל את CONTENT MULTIPLIER על התוכן הזה:
+
+[כאן מדביקים את התמלול, הפוסט או המאמר]</pre></div>
+
+    <h3>מה קורה אחרי שמדביקים</h3>
+    <ol class="steps">
+      <li><b>סבב שאלות אחד.</b> הוא ישאל 2-3 שאלות קצרות: לאיזו פלטפורמה, למי התוכן, ומה המטרה. לא בא לכם לענות? כתבו <b>"סע"</b> והוא יבחר לבד.</li>
+      <li><b>כתיבה.</b> הוא מנתח את התוכן ומוציא עד 5 תכנים שונים, כל אחד מזווית אחרת.</li>
+      <li><b>תיקונים.</b> אפשר לבקש שינוי בתוכן אחד בלי לייצר הכל מחדש.</li>
+    </ol>
+
+    <h3>עוד דרכים לבקש</h3>
+    <ul class="clean">
+      <li>"תוציא לי מזה 5 תכנים לאינסטגרם"</li>
+      <li>"תהפוך את הסרטון הזה לקרוסלה ולפוסט לינקדאין"</li>
+      <li>"תראה לי קודם את הזוויות לפני שאתה כותב" (מצב שליטה: אתם בוחרים, הוא כותב)</li>
+    </ul>
+
+    <h3>בקשות תיקון שעובדות טוב</h3>
+    <ul class="clean">
+      <li>"תעשה את ההוק של תוכן 2 יותר פרובוקטיבי"</li>
+      <li>"את תוכן 4 תהפוך לטיקטוק"</li>
+      <li>"תכתוב יותר כמו שאני מדבר, עם יותר סלנג"</li>
+      <li>"תייצא לי את לוח הפרסום ל-CSV"</li>
+    </ul>
+
+    <div class="note"><b>כרטיס סגנון:</b> בסוף אפשר לבקש "תכין לי כרטיס סגנון". שמרו אותו, והדביקו אותו בשיחה הבאה. ככה Claude יכתוב בקול שלכם מההתחלה, גם בלי זיכרון בין שיחות.</div>
+  </section>
+
+  <!-- 05 -->
+  <section id="get">
+    <h2><span class="num">05</span>מה תקבלו</h2>
+    <p>כל תוכן מגיע מוכן לפרסום, באותו מבנה:</p>
+    <table>
+      <tr><th>חלק</th><th>מה יש בו</th></tr>
+      <tr><td>פלטפורמה, פורמט ומטרה</td><td>למשל: אינסטגרם · קרוסלה · שמירות</td></tr>
+      <tr><td>זווית ומקור</td><td>מאיזה חלק בתוכן שלכם זה נלקח</td></tr>
+      <tr><td>הוק ראשי והוק חלופי</td><td>שתי פתיחות לבחירה</td></tr>
+      <tr><td>התוכן המלא</td><td>תסריט עם זמנים, שקופיות, או פוסט מלא</td></tr>
+      <tr><td>קריאה לפעולה</td><td>מותאמת למטרה</td></tr>
+      <tr><td>הערות הפקה</td><td>איך לצלם, לעצב ומתי לפרסם</td></tr>
+      <tr><td>תוספות לבדיקה</td><td>כל מה שהוא הוסיף מעצמו, מסומן</td></tr>
+    </table>
+    <p>ובסוף: <b>לוח פרסום</b> מסודר לפי ימים.</p>
+  </section>
+
+  <!-- 06 -->
+  <section id="tips">
+    <h2><span class="num">06</span>טיפים לתוצאה הכי טובה</h2>
+    <ul class="clean">
+      <li><b>תנו טקסט, לא קובץ וידאו.</b> Claude בצ'אט לא שומע סרטונים. העתיקו את התמלול: ביוטיוב דרך "הצגת תמלול", או מהכתוביות האוטומטיות של CapCut או של האינסטגרם.</li>
+      <li><b>יותר חומר = יותר תכנים.</b> משפט אחד ייתן 1-3 תכנים. סרטון של דקה וחצי ייתן 5.</li>
+      <li><b>תשאירו את הסלנג בתמלול.</b> ככה הוא לומד איך אתם באמת מדברים.</li>
+      <li><b>תעברו על "תוספות לבדיקה"</b> לפני שאתם מפרסמים. זה לוקח 10 שניות.</li>
+      <li><b>תוכן של מישהו אחר</b> (פודקאסט עם אורח, למשל)? כתבו את זה, והוא ייחס את הסיפורים לאדם הנכון.</li>
+    </ul>
+  </section>
+
+  <!-- 07 -->
+  <section id="help">
+    <h2><span class="num">07</span>משהו לא עובד?</h2>
+    <table>
+      <tr><th>הבעיה</th><th>הפתרון</th></tr>
+      <tr><td>אין לי Skills בהגדרות</td><td>הדליקו את <span class="path">Code execution and file creation</span> ב-<span class="path">Settings → Capabilities</span>, ורעננו את הדף.</td></tr>
+      <tr><td>ההעלאה נכשלת</td><td>העלו את קובץ ה-ZIP כמו שהוא, בלי לפתוח אותו ובלי לשנות לו את השם.</td></tr>
+      <tr><td>הוא לא משתמש בסקיל</td><td>פתחו צ'אט חדש, וכתבו "תפעיל את CONTENT MULTIPLIER".</td></tr>
+      <tr><td>ההורדה לא עובדת בטלפון</td><td>פתחו את הדף בדפדפן (שלוש נקודות ← "פתיחה בדפדפן"), או מהמחשב.</td></tr>
+      <tr><td>ב-Claude Code הפקודה לא מוכרת</td><td>עדכנו את Claude Code לגרסה האחרונה, ונסו שוב.</td></tr>
+    </table>
+    <a class="btn light" href="CONTENT-MULTIPLIER-guide.pdf" target="_blank" rel="noopener">מדריך PDF להדפסה</a>
+  </section>
+
+  <footer>
+    <b>CONTENT MULTIPLIER</b> · נבנה על ידי <b>Dolev Harush | AXIS</b> · גרסה 1.0<br>
+    הסקיל חינמי. התוכן שאתם מדביקים נשאר בשיחה שלכם עם Claude, והסקיל לא שולח אותו לשום מקום.
+  </footer>
+</main>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.closest('.code').querySelector('pre').innerText;
+      function done() {
+        btn.textContent = 'הועתק ✓'; btn.classList.add('done');
+        setTimeout(function () { btn.textContent = 'העתקה'; btn.classList.remove('done'); }, 1800);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+</script>
+</body>
+</html>
