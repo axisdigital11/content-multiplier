@@ -24,6 +24,7 @@ import os
 import re
 import shutil
 import subprocess
+import unicodedata
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -181,6 +182,8 @@ def parse_srt(path):
                 s = g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000
                 e = g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000
                 text = " ".join(x.strip() for x in lines[i + 1:] if x.strip())
+                # whisper wraps RTL lines in invisible bidi marks (U+202B etc.); the font draws them as boxes
+                text = " ".join("".join(ch for ch in text if unicodedata.category(ch) != "Cf" and ch != "\ufffd").split())
                 if text and e > s:
                     out.append((s, e, text))
                 break

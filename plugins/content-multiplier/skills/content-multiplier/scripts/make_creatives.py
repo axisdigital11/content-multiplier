@@ -21,6 +21,7 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 import zipfile
 
 try:
@@ -142,6 +143,7 @@ MIRROR = {"(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "<": ">", 
 def clean(text):
     text = EMOJI.sub("", str(text or ""))
     text = NIQQUD.sub("", text)
+    text = "".join(ch for ch in text if unicodedata.category(ch) != "Cf")  # invisible bidi marks (copied IG text) render as boxes
     text = text.replace("—", "-").replace("–", "-")
     return re.sub(r"[ \t]+", " ", text).strip()
 
