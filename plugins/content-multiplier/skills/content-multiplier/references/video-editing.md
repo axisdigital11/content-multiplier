@@ -1,10 +1,10 @@
-# Auto-editing a video the creator filmed
+# Editing a video the creator filmed
 
-The pack gives them reel scripts. When they film one and hand you the raw video, you can finish it: jump cuts on the pauses, animated captions in their language, and the hook as a title on the first seconds. Output: one ready video (1080x1920) + its cover, saved in the project folder under `04 - סרטונים ערוכים/` (see `references/output-format.md`).
+The pack gives them reel scripts. When they film one and hand you the raw video, you finish it to a pro level: jump cuts on the pauses, camera punch-ins and zoom-outs on every cut, word-by-word captions with the key words highlighted, animated graphics that show what they're saying (highlight boxes, chips, chapter labels, full-screen list / number / statement / chart cards), a moment of emphasis on the strongest line, sound effects, levelled voice, and an end card. Output: one ready video (1080x1920) + its cover, saved in the project folder under `04 - סרטונים ערוכים/` (see `references/output-format.md`).
 
 ## Where it works
 
-- **Claude Code (their computer): yes.** It runs locally with `scripts/edit_video.py`, free, and the video never leaves the computer.
+- **Claude Code (their computer): yes.** It runs locally with `scripts/edit_video.py`, free, and the video never leaves the computer. Sound effects are generated in code (no sound files, no licences).
 - **claude.ai (chat, web, app): no.** Video files can't be uploaded there. Say so in one line and point to the options in `references/upgrades.md` (CapCut's auto captions is the free one), or to Claude Code.
 
 Never pretend you edited, watched or listened to a video you didn't process with the script.
@@ -17,31 +17,97 @@ Never pretend you edited, watched or listened to a video you didn't process with
 
 ## Steps
 
-1. **Prepare** (cuts the pauses, makes it 9:16, transcribes):
-   ```
-   python <skill>/scripts/edit_video.py prepare "<raw video>" --work "<project>/.work/edit-<name>"
-   ```
-   Options: `--no-cut` (keep the pauses, for slow/emotional videos), `--min-silence 0.6` (cut less), `--noise -30` (noisy room), `--lang en`.
-   It prints how many seconds were cut. A horizontal video gets a blurred 9:16 background with the full frame in the middle.
+### 1. Prepare (cuts the pauses, 9:16, word-by-word transcription)
+```
+python <skill>/scripts/edit_video.py prepare "<raw video>" --work "<project>/.work/edit-<name>"
+```
+Options: `--no-cut` (keep the pauses, for slow/emotional videos), `--min-silence 0.6` (cut less), `--noise -30` (noisy room), `--lang en`. A horizontal video gets a blurred 9:16 background with the full frame in the middle.
+It writes `captions.srt` (short lines with times), `words.json` (every word's timing) and `info.json` (how much was cut).
 
-2. **Check the captions** in `<work>/captions.srt`. Misheard words are normal in automatic transcription. Fix them using what you know: the script they filmed from, the source content, names and numbers from the conversation. Change only the words, never the timings or the number of lines. Then mark 1-2 punch words per line with `*stars*` (they appear in the accent colour). Keep their exact wording and slang. Don't "improve" what they said.
-   If you're not sure about a word that matters (a name, a number), ask instead of guessing.
+### 2. Fix the captions
+Open `<work>/captions.srt`. Misheard words are normal in automatic transcription. Fix them using what you know: the script they filmed from, the source content, names and numbers from the conversation. Change only the words, never the timings. Remove a word that was cut off mid-way or repeated by mistake ("של מ..." → "של"). Keep their exact wording and slang. Don't "improve" what they said. If you're not sure about a word that matters (a name, a number), ask instead of guessing.
 
-3. **Render**:
-   ```
-   python <skill>/scripts/edit_video.py render --work "<project>/.work/edit-<name>" --out "<project>/04 - סרטונים ערוכים/<name>.mp4" --hook "<the hook>" --handle "@handle" --style dark
-   ```
-   - `--hook`: the main hook from the pack's script for this video (short: up to ~8 words, `*stars*` allowed). It sits at the top for the first 3 seconds (`--hook-seconds`). Leave it out if the first words they say are already the hook on screen.
-   - `--style dark|light|bold` and `--accent #hex`: same look as the pack's designed files (bold + their brand colour → the hook box is in the brand colour).
-   - `--captions-style box`: captions on a dark box instead of outlined text (better on busy backgrounds).
-   About 30 seconds of rendering for a 45-second video.
+### 3. Write the edit plan: `<work>/plan.json`
+This is where the edit becomes great. Read the corrected captions with their times and decide what the viewer should SEE at each moment. All times are seconds on the edited video (the times in `captions.srt`). Base every graphic on what they actually say at that moment. Never add claims, numbers or words they didn't say.
 
-4. If you can view images, open the cover and pull 2-3 frames to check the captions are readable and not covering the face or the bottom app buttons. Re-render if needed.
+The elements (use what fits the video, skip the rest):
 
-   If they gave a video without a pack from this conversation, ask once where to save (same default as the pack: a `CONTENT MULTIPLIER` folder on the Desktop) and make a project folder the same way.
+| key | what it is | when to use it |
+|---|---|---|
+| `hook` | the opening title, word by word, with a dark band; a leading number shows huge | always: the hook from the pack's script, or their first sentence, short (up to ~9 words), `*stars*` on 1-2 words |
+| `keywords` | words that light up in the accent colour in the captions, wherever they're said | 8-20 words: the topic words, strong verbs, numbers, emotional words |
+| `punch` | a dark box with a big statement mid-screen | the 6-12 strongest phrases, 2-4 words each, one at a time, 1-2.5 s |
+| `chips` | small labels with icons that pop in at the side, one by one | when they list things ("ליווי, שירותים, מענה") |
+| `chapters` | a pill under the captions: "01 מקצועיות" | when the video has parts (tips, steps, "1, 2, 3"), or sections ("מי אני") |
+| `cards` | full-screen cut-aways (they cover the camera) | 3-5 per minute of video, on the moments a picture explains best |
+| `lower` | name tag with a line | when they introduce themselves |
+| `emphasis` | camera shake, optional black-and-white | 1-2 times: the hardest-hitting line ("הוא לא קיים") |
+| `end_card` | name, a line, and a follow button that gets clicked | always, unless they say no |
 
-5. **Deliver** (short): a link to the video and its cover (`<name>-cover.png`), the cut stats in one line ("חתכתי 6 שניות של שקטים"), and what they still add in the app: music/trending sound, and the cover choice. Mention that captions came from automatic transcription and were checked, and list any word you weren't sure about.
+Card types:
+- `list`: title + rows that slide in at the moment each item is said (up to 6), optional icon per row.
+- `number`: a huge number on dark, then a word ("03" + "מכירות"). Great for "שלוש, זה מכירות".
+- `statement`: one big sentence with a small kicker above. For the core message.
+- `bars`: a chart with growing bars + an optional big line ("מאות אלפי ₪ בחודש"). Only for numbers or sizes they actually said; the bar heights show order, not invented data.
+
+Icons (chips, list rows): `check`, `x`, `plus`, `star`, `search`, `heart`, `arrow`, `clock`, `people`, `chart`, `money`, `book`, `bulb`, `dot`.
+
+Example (shortened, from a real 70-second reel):
+```json
+{
+  "hook": {"text": "3 מרכיבים שלדעתי כל עסק *חייב* כדי *להצליח*"},
+  "keywords": ["מקצועיות", "שיווק", "מכירות", "חייב", "קיים", "המחזור", "לעולם"],
+  "cards": [
+    {"type": "list", "at": 5.38, "end": 8.19, "title": "3 מרכיבים שכל עסק חייב",
+     "items": [[5.45, "מקצועיות", "star"], [6.36, "שיווק", "people"], [6.83, "מכירות", "chart"]]},
+    {"type": "number", "at": 26.0, "end": 27.27, "number": "03", "text": "מכירות", "text_at": 26.4},
+    {"type": "statement", "at": 31.2, "end": 36.3, "kicker": "מי שיודע למכור", "text": "מגדיל את *המחזור*"},
+    {"type": "bars", "at": 45.7, "end": 51.4, "captions": true, "title": "ניהלתי *עשרות לקוחות*",
+     "bars": [[47.1, "קטנים", 0.32], [47.5, "בינוניים", 0.6], [48.4, "גדולים", 1]],
+     "big": {"at": 49.9, "text": "מאות אלפי ₪", "small": "בחודש"}}
+  ],
+  "punch": [{"at": 8.3, "end": 9.96, "text": "שירות *מקצועי*"}, {"at": 23.6, "end": 26.0, "text": "הוא *לא קיים*"}],
+  "chips": [{"end": 16.0, "items": [[10.9, "ליווי", "check"], [11.96, "שירותים", "check"], [12.9, "מענה", "check"]]}],
+  "chapters": [{"at": 8.2, "end": 16.4, "num": "01", "text": "מקצועיות"}, {"at": 36.3, "end": 59.2, "text": "מי אני"}],
+  "lower": [{"at": 36.45, "end": 38.05, "text": "דולב הרוש"}],
+  "emphasis": [{"at": 24.92, "end": 26.0, "shake": true, "mono": true}],
+  "end_card": {"name": "דולב הרוש", "sub": "עוד תוכן לבעלי עסקים"}
+}
+```
+
+Rules of good taste (this is what makes it look edited by a person, not a template):
+- Something changes on screen every 2-4 seconds, but never two big things at once. A card and a punch box never overlap; a chip group and a punch box can.
+- Start each graphic on the word it shows (`at` = the start time of that word in `captions.srt`), end it when the thought ends.
+- While a card is up, the captions hide (set `"captions": true` on a card only when the speech there adds something the card doesn't show).
+- The first 3 seconds decide everything: the hook must be on screen from the first frame.
+- Leave the face visible most of the time. Cards are short cut-aways (1.5-6 s), not the main show.
+- Texts on graphics are short and in their words. Hebrew stays Hebrew; numbers as digits.
+- Optional keys: `"zoom": false` (no camera moves, e.g. a calm/emotional video), `"sfx": false` (no sound effects), `"sfx": [[12.3, "riser"]]` to add a sound (pop, click, click-soft, whoosh, whoosh-short, impact, chime, riser, sparkle). Graphics already get matching sounds automatically.
+
+### 4. Check before rendering (fast)
+```
+python <skill>/scripts/edit_video.py render --work "<work>" --accent "#hex" --frames 1.5,6,9,24,48
+```
+Saves stills of those moments to `<work>/snaps/` (a few seconds, no full render). If you can view images, look at them: text readable, nothing cut off, nothing covering the face or the bottom app buttons, the right graphic at the right moment. Fix the plan and check again.
+
+### 5. Render
+```
+python <skill>/scripts/edit_video.py render --work "<work>" --out "<project>/04 - סרטונים ערוכים/<name>.mp4" --style dark --accent "#hex" --handle "@handle"
+```
+- `--style dark|light|bold` and `--accent #hex`: same look as the pack's designed files.
+- `--captions-style box`: captions on a dark box (better on very busy backgrounds).
+- `--name` / `--handle`: the end card, if the plan has no `end_card`.
+- About 1.5-2 minutes of rendering per minute of video. It prints what went in (camera moves, cards, sounds) and any warning.
+
+The voice is levelled to Instagram's loudness (-14 LUFS) and the sounds sit under it.
+
+If they gave a video without a pack from this conversation, ask once where to save (same default as the pack: a `CONTENT MULTIPLIER` folder on the Desktop) and make a project folder the same way.
+
+### 6. Deliver (short)
+A link to the video and its cover (`<name>-cover.png`), one line on what was done ("חתכתי 6 שניות של שקטים, 14 הנפשות, 4 כרטיסים, אפקטים קוליים"), and what they still add in the app: music / a trending sound (keep it low under the voice), and the cover choice. Mention that captions came from automatic transcription and were checked, and list any word you weren't sure about.
+
+Offer one round of changes in plain words ("תוריד את הכרטיס של הגרף", "יותר זום", "בלי אפקטים קוליים"): change the plan, check frames, render again.
 
 ## What it doesn't do
 
-No B-roll, no zooms or transitions between cuts, no music, no colour grading, no face or voice changes, no lip-sync. For those, see `references/upgrades.md`.
+No B-roll footage, no music, no colour grading, no face or voice changes, no lip-sync, no AI-generated footage. For those, see `references/upgrades.md`.

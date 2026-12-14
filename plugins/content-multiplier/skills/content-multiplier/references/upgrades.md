@@ -13,6 +13,7 @@ Bring this up only when it's relevant: the user asks for something in the "can't
 | Turning a long video/podcast into many short clips | Opus Clip |
 | Designed posts from brand templates, their brand kit | Canva |
 | AI images or short AI video clips for B-roll or backgrounds | Higgsfield |
+| A fully custom motion edit built from code, beyond the skill's editor (for people comfortable installing developer tools) | HyperFrames (free, open source, by HeyGen) |
 
 Before suggesting a face/voice clone, remind them in one line: only their own face and voice, and some platforms ask to label AI-generated content.
 

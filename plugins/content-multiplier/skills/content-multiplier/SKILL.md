@@ -1,6 +1,6 @@
 ---
 name: content-multiplier
-description: Turns one existing piece of content (video or podcast transcript, reel script, article, post, PDF/Word doc, notes, an idea, or a readable link) into up to 5 new, distinct, ready-to-publish pieces - reels, carousels, posts, stories, threads, newsletters - in the creator's own voice, plus a publishing calendar. Designs them as finished files (carousel slides, post images, story frames, text-animated reel videos) and, in Claude Code, auto-edits the video they film from the script (jump cuts, animated captions, hook title). Use it whenever someone wants to repurpose, recycle, multiply or get more out of content, adapt it to other platforms, or asks for posts/reels/carousels based on something they made. Hebrew triggers - למחזר תוכן, להפוך סרטון לפוסטים, להכפיל תוכן, תוכן מתמלול, לערוך סרטון עם כתוביות, CONTENT MULTIPLIER. Also use it when they only have a video - it helps get the text first. Works in Hebrew (RTL), English and any language. Never invents stories, numbers, clients or results.
+description: Turns one existing piece of content (video or podcast transcript, reel script, article, post, PDF/Word doc, notes, an idea, or a readable link) into up to 5 new, distinct, ready-to-publish pieces - reels, carousels, posts, stories, threads, newsletters - in the creator's own voice, plus a publishing calendar. Designs them as finished files (carousel slides, post images, story frames, text-animated reel videos) and, in Claude Code, pro-edits the video they film from the script (cuts, zooms, word captions, motion graphics, sound effects). Use it whenever someone wants to repurpose, recycle, multiply or get more out of content, adapt it to other platforms, or asks for posts/reels/carousels based on something they made. Hebrew triggers - למחזר תוכן, להפוך סרטון לפוסטים, להכפיל תוכן, תוכן מתמלול, לערוך סרטון עם כתוביות, CONTENT MULTIPLIER. Also use it when they only have a video - it helps get the text first. Hebrew (RTL), English, any language. Never invents stories, numbers, clients or results.
 ---
 
 # CONTENT MULTIPLIER
@@ -163,10 +163,10 @@ If the user asks to save their style ("תשמור את הסגנון שלי", "vo
 - `references/quality-control.md` - the 10-question check and integrity edge cases. Read every run before delivering.
 - `references/output-format.md` - where files go, the short chat message, the PDF pack template, calendar, Voice Card, exports. Read every run.
 - `references/design.md` - rendering the pack into finished PNG/MP4 creatives: when it's possible, the spec format, text limits, choosing the look, delivering files. Read every run where you can run code.
-- `references/video-editing.md` - auto-editing a video they filmed: jump cuts, captions, hook title (Claude Code only). Read when they hand you their filmed video.
+- `references/video-editing.md` - pro-editing a video they filmed: cuts, camera zooms, word-by-word captions, animated graphics and cards, sound effects, end card (Claude Code only). Read when they hand you their filmed video.
 - `references/upgrades.md` - paid services for what the skill can't do (avatar/lip-sync, AI footage, templates) and using them through a connected tool. Read only when relevant.
 - `scripts/make_pack.py` - turns the written pack (Markdown) into the designed PDF and a matching Word file (no extra installs). Run it, don't read it.
-- `scripts/edit_video.py` - the video editor (ffmpeg + whisper). Run it, don't read it.
+- `scripts/edit_video.py` - the video editor (ffmpeg + whisper; `sfx_synth.py` makes the sound effects). Run it, don't read it.
 - `scripts/make_creatives.py` - the renderer (Python + Pillow; ffmpeg for reels). Run it, don't read it.
 - `references/local-transcription.md` - turning a video/audio file into text on the user's own computer (only where you can run commands, e.g. Claude Code). Read only when a video/audio file comes up.
 - `examples/examples.md` - worked examples showing the quality bar. Skim before the first delivery in a conversation.
