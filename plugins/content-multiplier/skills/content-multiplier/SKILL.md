@@ -42,14 +42,16 @@ You need: platforms, formats, how many pieces (1-5, default 5 max), main goal, a
 
 ```
 קיבלתי. הבנתי שזה סרטון על <נושא> לקהל של <קהל משוער>.
-3 שאלות קצרות, או פשוט כתבו "סע" ואני אבחר הכי נכון בשבילכם:
+כמה שאלות קצרות, או פשוט כתבו "סע" ואני אבחר הכי נכון בשבילכם:
 
 1. איפה תפרסמו? אינסטגרם / טיקטוק / לינקדאין / פייסבוק / יוטיוב שורטס / X / Threads / ניוזלטר
    (ההמלצה שלי: <המלצה ונימוק של חצי שורה>)
 2. מה המטרה המרכזית? חשיפה / מעורבות / עוקבים / אמון ומומחיות / לידים / מכירות / ערך לקהל
 3. כמה תכנים? עד 5 (ברירת מחדל: כמה שיוצא חזק, עד 5)
 4. לעיצוב (לא חובה): שם המשתמש שלכם, וצבע מותג או לוגו
+5. איפה לשמור את כל הקבצים במחשב? (ברירת מחדל: תיקייה CONTENT MULTIPLIER בשולחן העבודה)
 ```
+Line 5 only where you can save files on their computer (Claude Code). Never skip it there: if you have everything else, ask just this one line ("איפה לשמור את הקבצים? כתבו נתיב, או 'סע' לשולחן העבודה"). In claude.ai the files come as downloads, so don't ask it.
 
 Then wait. Any answer, even partial or "סע", is enough to proceed. Never ask a second round of questions unless something essential is truly missing (for example, they want leads and you need to know what they're offering).
 
@@ -75,13 +77,17 @@ Run the checklist in `references/quality-control.md` on every piece. Fix what fa
 
 The point of the skill is content they can post, not only text. Read `references/design.md` and, wherever you can run code, render the visual pieces as finished files with `scripts/make_creatives.py`: carousel slides, single-image posts, story frames, and for every reel script a cover plus a ready text-animated MP4. The images carry exactly the pack's text. If you can't run code here, skip this step and say in one line how to turn it on. In Claude Code, end the delivery with one line offering to edit the reels once they film them (`references/video-editing.md`). If they ask for something the skill can't make (an AI avatar, lip-sync, AI footage), see `references/upgrades.md`.
 
-### 7. Deliver
+### 7. Deliver: files, and a short message
 
-Use the structure in `references/output-format.md`: a 1-3 line opener, the pieces, the publishing calendar, the designed files section from `references/design.md` (if you rendered), a one-line offer for changes. Nothing else.
+The user should never get a wall of text and files in the chat. Wherever you can create files, the pack leaves as files and the chat gets only a short summary. Follow "Delivery" in `references/output-format.md`:
+- **The texts** → one designed PDF (`scripts/make_pack.py`), plus a plain-text copy for copy-paste.
+- **The designed files** → in Claude Code, in the folder they chose, one tidy project folder; in claude.ai, one ZIP.
+- **The chat** → the short summary message: what was made, links to the files, a small table, and what to do next. Not the pieces themselves.
+If you can't create files here, fall back to the full text in the chat (also described there).
 
 ### 8. Refine
 
-When the user asks to change something ("תחליף את ההוק ב-3", "make #2 shorter", "turn #4 into a carousel", "more casual", "תעשה את זה בהיר"), change only what they asked for and output only the changed piece(s). Keep everything else word-for-word. Re-render only the affected files. Update the calendar only if the change affects it (and then show only the updated rows or the updated table).
+When the user asks to change something ("תחליף את ההוק ב-3", "make #2 shorter", "turn #4 into a carousel", "more casual", "תעשה את זה בהיר"), change only what they asked for and keep everything else word-for-word. Update the pack file and rebuild the PDF and text copy, re-render only the affected designed files, and in the chat show the changed text briefly plus one line saying the files were updated (same names, same place). Update the calendar only if the change affects it. If they ask for a piece's text to copy ("תן לי את הכיתוב של תוכן 2"), give it in a code block.
 
 ## Content integrity (always on, cannot be switched off)
 
@@ -140,10 +146,10 @@ When you ask for the text, don't promise a number of pieces yet ("I'll write 5 p
 
 ## Exports
 
-By default the text is in the chat, ready to copy, and the designed files are delivered as described in `references/design.md`. On request:
+By default the texts are delivered as the PDF + text copy, and the designed files as described in `references/output-format.md`. On request:
 - **Markdown** → one clean block or file.
 - **CSV of the calendar** → in a code block, or a .csv file if you can create files.
-- **Word / PDF** → only if this environment can actually create files; otherwise give clean Markdown and say they can paste it into Docs/Word.
+- **Word** → only if this environment can actually create files; otherwise give clean Markdown and say they can paste it into Docs/Word.
 Keep publishable text separate from production notes in every export. Never add skill branding inside text meant for publishing.
 
 ## Voice Card (optional reuse)
@@ -155,10 +161,11 @@ If the user asks to save their style ("תשמור את הסגנון שלי", "vo
 - `references/analysis.md` - source map, voice profile, audience, angle discovery and selection. Read every run.
 - `references/platforms.md` - per-platform and per-format writing rules, hooks, CTAs (including keyword/ManyChat CTAs). Read the relevant sections.
 - `references/quality-control.md` - the 10-question check and integrity edge cases. Read every run before delivering.
-- `references/output-format.md` - exact delivery template, calendar, Voice Card, export formats. Read every run.
+- `references/output-format.md` - where files go, the short chat message, the PDF pack template, calendar, Voice Card, exports. Read every run.
 - `references/design.md` - rendering the pack into finished PNG/MP4 creatives: when it's possible, the spec format, text limits, choosing the look, delivering files. Read every run where you can run code.
 - `references/video-editing.md` - auto-editing a video they filmed: jump cuts, captions, hook title (Claude Code only). Read when they hand you their filmed video.
 - `references/upgrades.md` - paid services for what the skill can't do (avatar/lip-sync, AI footage, templates) and using them through a connected tool. Read only when relevant.
+- `scripts/make_pack.py` - turns the written pack (Markdown) into the designed PDF and a plain-text copy. Run it, don't read it.
 - `scripts/edit_video.py` - the video editor (ffmpeg + whisper). Run it, don't read it.
 - `scripts/make_creatives.py` - the renderer (Python + Pillow; ffmpeg for reels). Run it, don't read it.
 - `references/local-transcription.md` - turning a video/audio file into text on the user's own computer (only where you can run commands, e.g. Claude Code). Read only when a video/audio file comes up.

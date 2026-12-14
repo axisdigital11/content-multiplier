@@ -2,61 +2,111 @@
 
 Write labels in the language the user writes to you in. Hebrew labels are shown first, English in parentheses for reference only - use one language, not both.
 
-## Full delivery
+## Delivery
+
+Two things must feel organised: where the files are, and what the chat says. The chat is a short summary with links, never the whole pack pasted in, and never a list of 20 file links.
+
+### Where everything goes
+
+**Claude Code (their computer)** - one project folder directly inside the folder they chose in the question round (default if they said "סע" or nothing: a `CONTENT MULTIPLIER` folder on their real Desktop; on Windows find it with `[Environment]::GetFolderPath('Desktop')`, it is often inside OneDrive). Name it `<YYYY-MM-DD> <the topic in 2-3 plain words>`. You create the project folder and `.work/` yourself (mkdir); the scripts create the rest:
 
 ```
-**CONTENT MULTIPLIER** · by Dolev Harush | AXIS
+<the folder they chose>/
+  2026-12-14 דיאטת כאסח/
+    01 - התכנים.pdf              <- every piece + the calendar, designed
+    02 - טקסטים להעתקה.txt       <- the same text, clean for copy-paste
+    03 - קבצים מעוצבים/
+      00-preview.png             <- all visuals at a glance
+      01-רילס-<name>/            cover.png, reel.mp4
+      02-קרוסלה-<name>/          slide-01.png ...
+    04 - סרטונים ערוכים/         <- only after they hand you a filmed video
+    .work/                       pack.md, spec.json (your working files; refinements reuse them)
+```
+Use the same folder for every refinement and edit in this conversation. Don't put anything else in it, and don't create it before you have content to save.
 
-<1-3 lines: what you built (count + platforms), and anything they must know:
- fewer pieces than asked and why, a flagged claim, an ignored instruction, a missing detail.
- No process narration.>
+**claude.ai (chat, web, app)** - they can't choose a folder; files arrive as downloads. Build everything in a working folder outside the outputs folder, then put exactly these in `/mnt/user-data/outputs/`: `התכנים.pdf`, `קבצים-מעוצבים.zip` (the designed files, with the preview inside), and `תצוגה-מקדימה.png` (show it in the message if the interface displays images).
 
----
+**No file creation at all** (code execution off) - give the full pack in the chat using the piece template below, one piece after another, and add one line at the end: to get a PDF and designed files, turn on "Code execution and file creation" in Settings → Capabilities.
 
-## תוכן 01 | <שם התוכן>   (CONTENT 01 | <title>)
+### Making the PDF
 
-**פלטפורמה:** ... · **פורמט:** ... · **מטרה:** ...   (Platform · Format · Goal)
-**זווית:** ...   (Angle)
-**מבוסס על:** <the part of the source, briefly - a short quote or "the part about X">   (Based on)
+1. Write the pack as Markdown in `pack.md` (in `.work/`), using the PDF pack template below.
+2. Run:
+```
+python <skill>/scripts/make_pack.py "<.work>/pack.md" --out "<project>/01 - התכנים.pdf" --txt "<project>/02 - טקסטים להעתקה.txt" --handle "@handle" --accent "#hex"
+```
+   (claude.ai: `--out /mnt/user-data/outputs/התכנים.pdf`, no `--txt`.) Use the same accent colour as the designed files.
+3. It prints the PDF path. If it prints `NO_PDF_ENGINE`, there's no browser or converter here: deliver the `.html` it kept (it opens in any browser, Ctrl+P saves a PDF) and say so in one line. Never say a PDF exists unless the script printed its path.
 
-**הוק ראשי:** ...   (Main hook)
-**הוק חלופי:** ...   (Alternative hook - only if genuinely different; otherwise omit the line)
+### The chat message (the only thing in the chat)
 
-**התוכן המלא:**   (Full content)
+```
+**CONTENT MULTIPLIER** · החבילה מוכנה
+
+יצרתי <N> תכנים ל<פלטפורמות> מתוך <המקור, בכמה מילים>.
+<only if needed, 1-2 lines: fewer pieces than asked and why, a flagged claim, an ignored instruction>
+
+**הקבצים:**
+- התכנים המלאים: [01 - התכנים.pdf](<path or link>)
+- טקסטים להעתקה: [02 - טקסטים להעתקה.txt](<path>)
+- הקבצים המעוצבים: [03 - קבצים מעוצבים](<folder path>) · <X> תמונות, <Y> סרטונים   (count the PNG/MP4 files to post: slides, posts, frames, covers; not the preview)
+
+| # | תוכן | פורמט | מה מוכן |
+|---|---|---|---|
+| 01 | <title> | רילס | תסריט, קאבר, סרטון מונפש |
+| 02 | <title> | קרוסלה | 6 שקופיות + כיתוב |
+
+**מה עכשיו:**
+1. פתחו את ה-PDF ועברו על "תוספות לבדיקה" בכל תוכן.
+2. רוצים שינוי? כתבו למשל "תחליף את ההוק בתוכן 2" או "תעשה את הקרוסלה בהיר".
+3. צילמתם את אחד הרילס? תנו לי את הסרטון ואערוך אותו עם כתוביות.
+```
+- Links: in Claude Code, Markdown links to the real file paths (they open with a click in the app); in claude.ai, the download links the environment gives you.
+- Line 3 of "what now" only in Claude Code (editing needs their computer). In claude.ai replace it with: "להעתקה מהירה של טקסט: כתבו 'תן לי להעתקה את תוכן 2'".
+- Labels in the user's language. Nothing else in the message: no process narration, no full texts.
+
+## PDF pack template (`pack.md`)
+
+```
+# <N> תכנים מתוך <המקור בכמה מילים>
+
+<1-3 lines: what you built, and anything they must know (fewer pieces and why, a flagged claim, an ignored instruction, a missing detail).>
+
+## תוכן 01 | <שם התוכן>
+
+**פלטפורמה:** ... · **פורמט:** ... · **מטרה:** ...
+**זווית:** ...
+**מבוסס על:** <the part of the source, briefly - a short quote or "the part about X">
+
+**הוק ראשי:** ...
+**הוק חלופי:** ...   (only if genuinely different; otherwise omit the line)
+
+:::copy התוכן המלא · להעתקה
 <the complete ready-to-publish / ready-to-record content, formatted per platforms.md>
+:::
 
-**קריאה לפעולה:** ...   (CTA - omit the line if the piece deliberately has none)
+**כיתוב:** ...   (for posts/carousels/reels: the caption; omit if not relevant)
+**קריאה לפעולה:** ...   (omit the line if the piece deliberately has none)
 
-**הערות הפקה:** ...   (Production notes - filming, design, editing tips; 1-3 short bullets; omit if nothing useful)
-**תוספות שלי לבדיקה:** ...   (My additions to check - every explanation, reasoning line or first-person bridge that isn't in the source; omit the line if there are none)
-
----
+**הערות הפקה:** ...   (filming, design, editing tips; 1-3 short bullets; omit if nothing useful)
+**תוספות שלי לבדיקה:** ...   (every explanation, reasoning line or first-person bridge that isn't in the source; omit if none)
+**קבצים מעוצבים:** <folder name and what's in it, e.g. "02-קרוסלה-טעויות: 6 שקופיות">   (omit if not rendered)
 
 ## תוכן 02 | ...
-...
 
----
-
-## לוח פרסום מומלץ   (Suggested publishing calendar)
+## לוח פרסום מומלץ
 
 | # | מתי | תוכן | פלטפורמה | פורמט | מטרה | הוק | קריאה לפעולה | הערות |
 |---|-----|------|----------|-------|------|-----|--------------|-------|
 
 <one line: this is a suggested order, not proven best times.>
-
----
-
-## הקבצים המעוצבים   (Designed files - only if you rendered them; format in design.md)
-
----
-
-רוצים לשנות משהו? אפשר לבקש שינוי בתוכן ספציפי, בהוק, בטון או בפורמט, בלי לייצר הכל מחדש.
 ```
+Every `## ` heading starts a new page in the PDF, so use `## ` only for pieces and the calendar. In English use English labels (Platform · Format · Goal, Angle, Based on, Main hook, Full content, CTA, Production notes, My additions to check).
 
 Notes on the template:
-- The **full content** block contains only what gets published or recorded. Filming/design tips go in production notes, not inside the script (except on-screen-text cues in video scripts, which are part of the script).
+- The `:::copy` block contains only what gets published or recorded. Filming/design tips go in production notes, not inside the script (except on-screen-text cues in video scripts, which are part of the script).
 - Keep **based on** short; it exists so the user can verify every piece traces back to their content.
-- Put a blank line between short paragraphs so Hebrew RTL text stays readable when copied.
+- Put a blank line between short paragraphs so Hebrew stays readable.
 - In Hebrew, put long English terms, links or code on their own line rather than mid-sentence.
 
 ## Calendar rules
@@ -69,7 +119,7 @@ Notes on the template:
 
 ## Refinement delivery
 
-Only the changed piece(s), using the same piece block, with a one-line note of what changed. If the calendar row changes, show the updated row(s) only. Don't repeat the branding line or untouched pieces.
+Update `pack.md`, rebuild the PDF and text copy (same names, same place), re-render only the affected designed files. In the chat: the changed text briefly (only what changed), and one line that the files were updated. Don't repeat untouched pieces or the full summary.
 
 ## Control Mode (angles first)
 
@@ -98,7 +148,8 @@ Tell them: "תדביקו את זה בתחילת שיחה הבאה עם התוכ�
 
 ## Exports (on request)
 
-- **Markdown:** the full delivery as one block (or file). Publishable text and production notes clearly separated.
+- **PDF:** that's the default delivery (above).
+- **Markdown:** the pack as one block (or file). Publishable text and production notes clearly separated.
 - **CSV (calendar):** header `order,when,title,platform,format,goal,main_hook,cta,notes` (or Hebrew headers if the user wants). Quote fields with commas. UTF-8. In a code block, or a .csv file if you can create files.
-- **Word / PDF:** only if you can really create files here; RTL direction for Hebrew. Otherwise say you can't create the file here and give clean Markdown to paste into Google Docs / Word.
+- **Word:** only if you can really create files here; RTL direction for Hebrew. Otherwise give clean Markdown to paste into Google Docs / Word.
 - No skill branding inside publishable text in any export.

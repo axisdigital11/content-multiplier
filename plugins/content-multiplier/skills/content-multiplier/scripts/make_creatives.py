@@ -1012,6 +1012,19 @@ def render_reel(piece, theme, fonts, brand, out_dir, base_hint, fps=30):
 
 
 # --------------------------------------------------------------------------- previews
+def plain_visual(text):
+    """One line of mixed Hebrew/English as a left-to-right drawable string (labels, no accents)."""
+    words = [{"t": w, "a": False} for w in str(text).replace("*", "").split()]
+    if not words:
+        return ""
+    pieces = split_pieces(words)
+    vis, glued = visual_line(pieces, "L")
+    out = ""
+    for (seg, _), g in zip(vis, glued):
+        out += seg + ("" if g else " ")
+    return out.rstrip()
+
+
 def contact_sheet(rows, path, theme, fonts):
     """rows: [(label, [PIL images])] -> one overview PNG."""
     th = 420
@@ -1032,7 +1045,7 @@ def contact_sheet(rows, path, theme, fonts):
     y = pad
     f = fonts.get(34, 700)
     for label, thumbs in rendered:
-        d.text((pad, y + 40), label, font=f, fill=(30, 30, 30), anchor="ls")
+        d.text((pad, y + 40), plain_visual(label), font=f, fill=(30, 30, 30), anchor="ls")
         x = pad
         for t in thumbs:
             sheet.paste(t, (x, y + label_h))
@@ -1043,6 +1056,9 @@ def contact_sheet(rows, path, theme, fonts):
 
 
 # --------------------------------------------------------------------------- main
+PREVIEW_TIDY = "00-preview.png"
+
+
 def main():
     ap = argparse.ArgumentParser(description="Render CONTENT MULTIPLIER creatives from a JSON spec")
     ap.add_argument("spec")
@@ -1050,6 +1066,8 @@ def main():
     ap.add_argument("--font", default=DEFAULT_FONT)
     ap.add_argument("--only", help="render only this piece id")
     ap.add_argument("--no-video", action="store_true", help="skip MP4 encoding (cover + storyboard only)")
+    ap.add_argument("--tidy", action="store_true",
+                    help="user-facing folder (Claude Code): no creatives.zip, no report.json, preview named for people")
     a = ap.parse_args()
     with open(a.spec, encoding="utf-8") as fh:
         spec = json.load(fh)
@@ -1100,13 +1118,20 @@ def main():
         rows.append((f"{pid}  ({fmt}, {len(imgs)})", imgs))
     preview = None
     if rows:
-        preview = contact_sheet(rows, os.path.join(a.out, "preview.png"), theme, fonts)
+        preview = contact_sheet(rows, os.path.join(a.out, PREVIEW_TIDY if a.tidy else "preview.png"), theme, fonts)
+    if a.tidy:
+        print(f"Done: {len(made)} files in {os.path.abspath(a.out)}")
+        for p in made:
+            print("  " + os.path.relpath(p, a.out))
+        print(f"  {PREVIEW_TIDY}  (all pieces at a glance)")
+        print("WARNINGS:\n  - " + "\n  - ".join(WARNINGS) if WARNINGS else "No warnings.")
+        return
     zpath = os.path.join(a.out, "creatives.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         # everything rendered so far in this folder (so --only re-renders keep the other pieces)
         for root, _, files in os.walk(a.out):
             for fn in sorted(files):
-                if fn.endswith((".png", ".mp4")) and fn != "preview.png":
+                if fn.endswith((".png", ".mp4")) and fn not in ("preview.png", PREVIEW_TIDY):
                     fp = os.path.join(root, fn)
                     z.write(fp, os.path.relpath(fp, a.out))
     report = dict(files=[os.path.relpath(p, a.out) for p in made], preview="preview.png" if preview else None,

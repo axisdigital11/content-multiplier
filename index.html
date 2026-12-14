@@ -97,7 +97,7 @@
 <body>
 <main class="wrap">
 
-  <div class="brand">CONTENT MULTIPLIER · v1.3</div>
+  <div class="brand">CONTENT MULTIPLIER · v1.4</div>
   <h1>תוכן אחד.<br>חמש הזדמנויות חדשות.</h1>
   <p class="tagline">סקיל חינמי ל-Claude שלוקח סרטון, פוסט, מאמר או פודקאסט שכבר יצרתם, והופך אותו לעד 5 תכנים חדשים בקול שלכם. ולא רק טקסט: קרוסלות, פוסטים, סטוריז ורילס מעוצבים, מוכנים להעלאה. וב-Claude Code הוא גם עורך את הסרטון שצילמתם. בלי להמציא כלום.</p>
 
@@ -155,7 +155,7 @@
     <p>מתאים ל-claude.ai ולאפליקציית Claude במחשב. עובד גם בחשבון החינמי.</p>
 
     <a class="btn" href="content-multiplier.zip" download>⬇ הורדת הסקיל (ZIP)</a>
-    <div class="sub">קובץ קטן, 135KB. <b>לא צריך לפתוח אותו</b>, מעלים אותו כמו שהוא.</div>
+    <div class="sub">קובץ קטן, 145KB. <b>לא צריך לפתוח אותו</b>, מעלים אותו כמו שהוא.</div>
 
     <div class="note"><b>פתחתם מהאינסטגרם?</b> ההורדה לפעמים לא עובדת בתוך האינסטגרם. לחצו על שלוש הנקודות למעלה, בחרו "פתיחה בדפדפן", ואז הורידו. הכי נוח לעשות את ההתקנה מהמחשב.</div>
 
@@ -164,10 +164,11 @@
       <li>הורידו את הקובץ מהכפתור למעלה.</li>
       <li>היכנסו ל-<a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> ופתחו את ההגדרות:<br><span class="path">Settings → Capabilities</span><br>ודאו שהאפשרות <span class="path">Code execution and file creation</span> דולקת. בלי זה סקילים לא עובדים.</li>
       <li>עברו ל:<br><span class="path">Customize → Skills</span></li>
-      <li>לחצו על <span class="path">+</span>, בחרו <span class="path">Upload a skill</span>, ובחרו את הקובץ <span class="path">content-multiplier.zip</span> שהורדתם.</li>
+      <li>לחצו על <span class="path">+</span>, בחרו <span class="path">Upload a skill</span>, ובחרו את הקובץ <span class="path">content-multiplier.zip</span> שהורדתם.<br><small>במסך החדש של Claude זה נמצא תחת <span class="path">Plugins</span>: לוחצים <span class="path">Add</span> ואז <span class="path">Upload plugin</span>.</small></li>
       <li>ודאו שהמתג של <b>content-multiplier</b> דולק ברשימה.</li>
       <li>פתחו <b>צ'אט חדש</b>, והסקיל מוכן. ממשיכים ל<a href="#use">איך משתמשים</a>.</li>
     </ol>
+    <div class="note"><b>יש לכם כבר גרסה קודמת?</b> ברשימת הסקילים לוחצים על שלוש הנקודות ליד content-multiplier ובוחרים <span class="path">Delete</span>, ואז מעלים את הקובץ החדש באותה דרך. זה לוקח חצי דקה, ושום שיחה או קובץ שיצרתם לא נמחקים.</div>
     <div class="note"><b>שימו לב:</b> הסקיל מותקן רק בחשבון שלכם. אם אתם בחשבון של צוות (Team או Enterprise), ייתכן שמנהל החשבון צריך לאשר סקילים.</div>
   </section>
 
@@ -187,6 +188,7 @@ claude plugin install content-multiplier@axis-skills</pre></div>
     <p>אחרי ההתקנה פותחים סשן חדש, או מקלידים בסשן שכבר פתוח:</p>
     <div class="code"><div class="bar"><button class="copy" type="button">העתקה</button></div><pre>/reload-plugins</pre></div>
 
+    <div class="note"><b>יצאה גרסה חדשה?</b> מדביקים <code>/plugin marketplace update axis-skills</code> ואז <code>/reload-plugins</code>. בלי למחוק ובלי להתקין מחדש.</div>
     <div class="note"><b>רוצים לבדוק שזה הותקן?</b> הקלידו <code>/plugin</code> ותראו את content-multiplier ברשימה.</div>
   </section>
 
@@ -214,9 +216,10 @@ claude plugin install content-multiplier@axis-skills</pre></div>
 
     <h3>מה קורה אחרי שמדביקים</h3>
     <ol class="steps">
-      <li><b>סבב שאלות אחד.</b> הוא ישאל 2-3 שאלות קצרות: לאיזו פלטפורמה, למי התוכן, ומה המטרה. לא בא לכם לענות? כתבו <b>"סע"</b> והוא יבחר לבד.</li>
+      <li><b>סבב שאלות אחד.</b> הוא ישאל 2-3 שאלות קצרות: לאיזו פלטפורמה, למי התוכן, ומה המטרה. ב-Claude Code הוא גם ישאל באיזו תיקייה במחשב לשמור את הקבצים. לא בא לכם לענות? כתבו <b>"סע"</b> והוא יבחר לבד.</li>
       <li><b>כתיבה.</b> הוא מנתח את התוכן ומוציא עד 5 תכנים שונים, כל אחד מזווית אחרת.</li>
-      <li><b>עיצוב.</b> הוא מעצב את התכנים הוויזואליים וגם נותן לכם קובץ ZIP אחד עם הכל. רוצים בצבעי המותג? כתבו את שם המשתמש וקוד צבע, או צרפו לוגו.</li>
+      <li><b>עיצוב.</b> הוא מעצב את התכנים הוויזואליים. רוצים בצבעי המותג? כתבו את שם המשתמש וקוד צבע, או צרפו לוגו.</li>
+      <li><b>מסירה מסודרת.</b> כל הטקסטים מגיעים בקובץ PDF מעוצב אחד, והקבצים המעוצבים בתיקייה אחת. בצ'אט עצמו מקבלים רק סיכום קצר עם קישורים, בלי הצפה.</li>
       <li><b>תיקונים.</b> אפשר לבקש שינוי בתוכן אחד בלי לייצר הכל מחדש.</li>
       <li><b>עריכה (ב-Claude Code).</b> צילמתם לפי התסריט? תנו לו את הסרטון, והוא מחזיר אותו ערוך עם כתוביות.</li>
     </ol>
@@ -253,8 +256,18 @@ claude plugin install content-multiplier@axis-skills</pre></div>
       <tr><td><b>פוסט</b></td><td>תמונה מעוצבת מוכנה להעלאה, וכיתוב מלא לפוסט</td></tr>
       <tr><td><b>קרוסלה</b></td><td>כל השקופיות כתמונות מוכנות (פתיחה, תוכן וסיום), וכיתוב לפוסט</td></tr>
       <tr><td><b>3 רילס</b></td><td>לכל רילס:<br>· תסריט מלא לצילום, עם זמנים וטקסט למסך<br>· תמונת קאבר<br>· גרסה מוכנה בלי צילום: סרטון טקסט מונפש<br>· ב-Claude Code: אחרי שצילמתם, הוא עורך לכם את הסרטון</td></tr>
-      <tr><td><b>ובנוסף</b></td><td>לוח פרסום לפי ימים, וקובץ ZIP אחד עם כל הקבצים</td></tr>
+      <tr><td><b>ובנוסף</b></td><td>לוח פרסום לפי ימים</td></tr>
     </table>
+
+    <h3>ככה זה מגיע אליכם</h3>
+    <p>בלי קיר של טקסט בצ'אט. בסוף מקבלים הודעה קצרה עם קישורים לקבצים, טבלה קטנה של מה נוצר, ומה עושים עכשיו.</p>
+    <table>
+      <tr><th></th><th>צ'אט רגיל<br><small>באתר, באפליקציה ובטלפון</small></th><th>Claude Code<br><small>גם הלשונית Code באפליקציה במחשב</small></th></tr>
+      <tr><td>כל הטקסטים</td><td>קובץ PDF מעוצב להורדה</td><td>קובץ PDF מעוצב, וגם קובץ טקסט נקי להעתקה</td></tr>
+      <tr><td>הקבצים המעוצבים</td><td>קובץ ZIP אחד להורדה, ותמונה של הכל במבט אחד</td><td>בתיקייה שבחרתם במחשב, מסודרים לפי תוכן</td></tr>
+      <tr><td>סרטון שערכתם</td><td>-</td><td>באותה תיקייה, בתיקייה "סרטונים ערוכים"</td></tr>
+    </table>
+    <p>ב-PDF כל תוכן מקבל עמוד משלו, והטקסט לפרסום מסומן במסגרת. בעמוד האחרון יש את לוח הפרסום. צריכים להעתיק כיתוב לאינסטגרם? כתבו לו "תן לי להעתקה את תוכן 2".</p>
 
     <h3>מה יש בכל תוכן</h3>
     <ul class="clean">
@@ -332,7 +345,7 @@ claude plugin install content-multiplier@axis-skills</pre></div>
       <tr><td>ההעלאה נכשלת</td><td>העלו את קובץ ה-ZIP כמו שהוא, בלי לפתוח אותו ובלי לשנות לו את השם.</td></tr>
       <tr><td>הוא לא משתמש בסקיל</td><td>פתחו צ'אט חדש, וכתבו "תפעיל את CONTENT MULTIPLIER".</td></tr>
       <tr><td>הוא מבקש טקסט ולא מקבל את הסרטון</td><td>באתר ובאפליקציה זה תקין, Claude לא שומע סרטונים. תמללו ב-Gemini <a href="#video">ככה</a>. ב-Claude Code הוא יכול לתמלל לבד.</td></tr>
-      <tr><td>קיבלתי רק טקסט, בלי קבצים מעוצבים</td><td>באתר ובאפליקציה: הדליקו את <span class="path">Code execution and file creation</span> ובקשו "תעצב את התכנים". ב-Claude Code צריך Python במחשב, והוא יציע להתקין אם חסר.</td></tr>
+      <tr><td>קיבלתי רק טקסט, בלי קבצים מעוצבים</td><td>באתר ובאפליקציה: הדליקו את <span class="path">Code execution and file creation</span> ובקשו "תעצב את התכנים". בלי האפשרות הזאת גם ה-PDF לא נוצר, והטקסטים מגיעים בצ'אט. ב-Claude Code צריך Python במחשב, והוא יציע להתקין אם חסר.</td></tr>
       <tr><td>אני רוצה שיערוך לי סרטון באתר</td><td>באתר ובאפליקציה אי אפשר להעלות סרטונים. עריכה עובדת ב-Claude Code. מהטלפון אפשר להשתמש ב-CapCut.</td></tr>
       <tr><td>ההורדה לא עובדת בטלפון</td><td>פתחו את הדף בדפדפן (שלוש נקודות ← "פתיחה בדפדפן"), או מהמחשב.</td></tr>
       <tr><td>ב-Claude Code הפקודה לא מוכרת</td><td>עדכנו את Claude Code לגרסה האחרונה, ונסו שוב.</td></tr>
@@ -341,7 +354,7 @@ claude plugin install content-multiplier@axis-skills</pre></div>
   </section>
 
   <footer>
-    <b>CONTENT MULTIPLIER</b> · נבנה על ידי <b>Dolev Harush | AXIS</b> · גרסה 1.3<br>
+    <b>CONTENT MULTIPLIER</b> · נבנה על ידי <b>Dolev Harush | AXIS</b> · גרסה 1.4<br>
     הסקיל חינמי. התוכן שאתם מדביקים נשאר בשיחה שלכם עם Claude, והסקיל לא שולח אותו לשום מקום.
   </footer>
 </main>

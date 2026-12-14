@@ -14,8 +14,8 @@ Be honest about what the video is: a kinetic-typography reel (words animate on a
 
 ## Can you render here?
 
-- **claude.ai (chat, web, app) with code execution on:** yes. Run the script with Python (Pillow is already there). For the MP4, ffmpeg is needed: if `ffmpeg` isn't found, run `pip install imageio-ffmpeg` (the script picks it up automatically). Save to `/mnt/user-data/outputs/creatives` (or the outputs folder your environment uses) so the user gets download links.
-- **Claude Code (their computer):** check quietly for `python` (or `python3`/`py`) with Pillow (`python -c "import PIL"`) and for `ffmpeg`. Missing Pillow: `pip install pillow`. Missing Python or ffmpeg: ask once, in one line, before installing anything (Windows: `winget install Python.Python.3.12` / `winget install Gyan.FFmpeg`; Mac: `brew install python ffmpeg`). If they decline, render what you can (PNG needs only Python + Pillow) and say what was skipped. Save next to their content, for example `./content-multiplier/<topic>/`.
+- **claude.ai (chat, web, app) with code execution on:** yes. Run the script with Python (Pillow is already there). For the MP4, ffmpeg is needed: if `ffmpeg` isn't found, run `pip install imageio-ffmpeg` (the script picks it up automatically). Render into a working folder outside the outputs folder (for example `/tmp/cm/creatives`), then copy only `creatives.zip` → `/mnt/user-data/outputs/קבצים-מעוצבים.zip` and `preview.png` → `/mnt/user-data/outputs/תצוגה-מקדימה.png`, so the user gets two downloads, not twenty.
+- **Claude Code (their computer):** check quietly for `python` (or `python3`/`py`) with Pillow (`python -c "import PIL"`) and for `ffmpeg`. Missing Pillow: `pip install pillow`. Missing Python or ffmpeg: ask once, in one line, before installing anything (Windows: `winget install Python.Python.3.12` / `winget install Gyan.FFmpeg`; Mac: `brew install python ffmpeg`). If they decline, render what you can (PNG needs only Python + Pillow) and say what was skipped. Save into the project folder from `references/output-format.md` ("Where everything goes"): `--out "<project>/03 - קבצים מעוצבים" --tidy`, with `spec.json` kept in `<project>/.work/`. `--tidy` leaves only the images, videos and `00-preview.png` there.
 - **No code execution at all:** deliver the written pack only and tell them in one line: to get designed files, turn on "Code execution and file creation" in Settings → Capabilities (claude.ai) and ask again.
 
 Never say files were created unless the script actually ran and listed them.
@@ -56,7 +56,7 @@ Never say files were created unless the script actually ran and listed them.
 }
 ```
 
-- `id`: match the pack numbering (`01-carousel`, `03-story`...) so files and pieces line up.
+- `id`: the pack number, format and 1-2 words in the user's language, so the folders read clearly and match the PDF (`01-רילס-דיאטה`, `02-קרוסלה-טעויות`, or `01-reel-diet` in English).
 - `format`: `carousel` | `post` | `story` | `reel`. Optional per slide `"size": "1:1"` for square.
 - Layouts: `cover` (hook slide; on carousels it adds the swipe cue), `point` (number + title + body), `list` (title + 2-5 items), `quote`, `stat` (only with a number from the source), `cta`.
 - `*word*` marks accent words (accent colour, or a marker box with `"highlight": "marker"`). Use it on 1-3 words per slide: the words that carry the punch. Never on a whole sentence.
@@ -84,12 +84,4 @@ Slides are read in about 2 seconds each on a phone. The written pack's carousel 
 
 ## Delivering the files
 
-After the written pack (see output-format.md), add a short section:
-
-```
-## הקבצים המעוצבים   (Designed files)
-- תוכן 01 · קרוסלה · 8 שקופיות → <folder or download link>
-- תוכן 03 · רילס → cover.png + reel.mp4 (גרסת טקסט מונפש, מוכנה להעלאה. מוזיקה מוסיפים באינסטגרם)
-- הכל בקובץ אחד: creatives.zip
-```
-In claude.ai, link the files the environment exposes (the zip first, then preview.png). In Claude Code, give the folder path. On refinement ("change slide 3", "make it light"), update the spec, re-render only that piece (`--only <id>`, or the whole spec for a theme change) and deliver only the changed files.
+Files go where `references/output-format.md` ("Delivery") says, and the chat message there lists them: in Claude Code the folder link with the counts, in claude.ai the ZIP and the preview. Don't list every file in the chat. On refinement ("change slide 3", "make it light"), update the spec, re-render only that piece (`--only <id>`, or the whole spec for a theme change) into the same folder, and say in one line which files changed.

@@ -9,7 +9,7 @@ Runs only where you can run commands on the user's computer (Claude Code). Two s
   2) (Claude reads DIR/captions.srt, fixes misheard words against what it knows,
       may mark 1-2 punch words per line with *stars*; timings stay as they are)
 
-  3) render: animated captions + hook title -> final.mp4 + cover.png
+  3) render: animated captions + hook title -> <out>.mp4 + <out>-cover.png
      python edit_video.py render --work DIR [--hook "..."] [--handle @x] [--style dark|light|bold]
                                  [--accent #hex] [--captions outline|box] [--out final.mp4]
 
@@ -321,6 +321,8 @@ def cmd_render(a):
         return canvas.convert("RGB")
 
     out = os.path.abspath(a.out or os.path.join(a.work, "final.mp4"))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    cover_path = os.path.splitext(out)[0] + "-cover.png"
     dec = subprocess.Popen([ff, "-hide_banner", "-loglevel", "error", "-i", cut, "-f", "rawvideo",
                             "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-"],
                            stdout=subprocess.PIPE)
@@ -340,7 +342,7 @@ def cmd_render(a):
             t = n / FPS
             img = compose(Image.frombytes("RGB", (W, H), buf), t)
             if not cover_done:
-                img.save(os.path.join(os.path.dirname(out), "cover.png"))
+                img.save(cover_path)
                 cover_done = True
             enc.stdin.write(img.tobytes())
             n += 1
@@ -350,7 +352,7 @@ def cmd_render(a):
         dec.wait()
     if enc.returncode != 0 or not os.path.exists(out):
         die("rendering failed")
-    print(json.dumps(dict(final=out, cover=os.path.join(os.path.dirname(out), "cover.png"),
+    print(json.dumps(dict(final=out, cover=cover_path,
                           seconds=round(n / FPS, 2), captions=len(sprites), hook=bool(hook)),
                      ensure_ascii=False, indent=2))
 

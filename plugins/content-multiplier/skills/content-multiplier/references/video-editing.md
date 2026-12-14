@@ -1,6 +1,6 @@
 # Auto-editing a video the creator filmed
 
-The pack gives them reel scripts. When they film one and hand you the raw video, you can finish it: jump cuts on the pauses, animated captions in their language, and the hook as a title on the first seconds. Output: `final.mp4` (1080x1920, ready to upload) + `cover.png`.
+The pack gives them reel scripts. When they film one and hand you the raw video, you can finish it: jump cuts on the pauses, animated captions in their language, and the hook as a title on the first seconds. Output: one ready video (1080x1920) + its cover, saved in the project folder under `04 - סרטונים ערוכים/` (see `references/output-format.md`).
 
 ## Where it works
 
@@ -19,7 +19,7 @@ Never pretend you edited, watched or listened to a video you didn't process with
 
 1. **Prepare** (cuts the pauses, makes it 9:16, transcribes):
    ```
-   python <skill>/scripts/edit_video.py prepare "<raw video>" --work "<folder>/edit-<name>"
+   python <skill>/scripts/edit_video.py prepare "<raw video>" --work "<project>/.work/edit-<name>"
    ```
    Options: `--no-cut` (keep the pauses, for slow/emotional videos), `--min-silence 0.6` (cut less), `--noise -30` (noisy room), `--lang en`.
    It prints how many seconds were cut. A horizontal video gets a blurred 9:16 background with the full frame in the middle.
@@ -29,16 +29,18 @@ Never pretend you edited, watched or listened to a video you didn't process with
 
 3. **Render**:
    ```
-   python <skill>/scripts/edit_video.py render --work "<folder>/edit-<name>" --hook "<the hook>" --handle "@handle" --style dark
+   python <skill>/scripts/edit_video.py render --work "<project>/.work/edit-<name>" --out "<project>/04 - סרטונים ערוכים/<name>.mp4" --hook "<the hook>" --handle "@handle" --style dark
    ```
    - `--hook`: the main hook from the pack's script for this video (short: up to ~8 words, `*stars*` allowed). It sits at the top for the first 3 seconds (`--hook-seconds`). Leave it out if the first words they say are already the hook on screen.
    - `--style dark|light|bold` and `--accent #hex`: same look as the pack's designed files (bold + their brand colour → the hook box is in the brand colour).
    - `--captions-style box`: captions on a dark box instead of outlined text (better on busy backgrounds).
    About 30 seconds of rendering for a 45-second video.
 
-4. If you can view images, open `cover.png` and pull 2-3 frames to check the captions are readable and not covering the face or the bottom app buttons. Re-render if needed.
+4. If you can view images, open the cover and pull 2-3 frames to check the captions are readable and not covering the face or the bottom app buttons. Re-render if needed.
 
-5. **Deliver**: the path to `final.mp4` and `cover.png`, the cut stats in one line ("חתכתי 6 שניות של שקטים"), and what they still add in the app: music/trending sound, and the cover choice. Mention that captions came from automatic transcription and were checked, and list any word you weren't sure about.
+   If they gave a video without a pack from this conversation, ask once where to save (same default as the pack: a `CONTENT MULTIPLIER` folder on the Desktop) and make a project folder the same way.
+
+5. **Deliver** (short): a link to the video and its cover (`<name>-cover.png`), the cut stats in one line ("חתכתי 6 שניות של שקטים"), and what they still add in the app: music/trending sound, and the cover choice. Mention that captions came from automatic transcription and were checked, and list any word you weren't sure about.
 
 ## What it doesn't do
 
