@@ -356,7 +356,8 @@ def main():
     ap.add_argument("--accent", help="brand colour, e.g. #1FAA59")
     ap.add_argument("--dir", default="auto", choices=["auto", "rtl", "ltr"])
     ap.add_argument("--keep-html", action="store_true")
-    ap.add_argument("--txt", help="also write a plain-text copy for copy-paste (Hebrew copies cleanly from it)")
+    ap.add_argument("--docx", help="also write a Word copy for reading and copy-paste (Hebrew copies cleanly from it)")
+    ap.add_argument("--txt", help="also write a plain-text copy (older option; --docx is the default delivery)")
     a = ap.parse_args()
     with open(a.pack, encoding="utf-8-sig") as fh:
         md = fh.read()
@@ -389,6 +390,13 @@ def main():
         shutil.copy(html_path, keep)
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"PDF: {out}  ({os.path.getsize(out) // 1024}KB, via {engine})")
+    if a.docx:
+        sys.path.insert(0, HERE)
+        import pack_docx
+        meta = " · ".join("\u200e" + x + "\u200e" for x in [a.handle or "", datetime.date.today().strftime("%d.%m.%Y")] if x)
+        os.makedirs(os.path.dirname(os.path.abspath(a.docx)) or ".", exist_ok=True)
+        pack_docx.write_docx(md, a.docx, hex_rgb(a.accent) or (201, 138, 18), direction, a.title, meta)
+        print(f"DOCX: {os.path.abspath(a.docx)}")
     if a.txt:
         write_txt(md, a.txt)
         print(f"TXT: {os.path.abspath(a.txt)}")

@@ -14,7 +14,7 @@ Two things must feel organised: where the files are, and what the chat says. The
 <the folder they chose>/
   2026-12-14 דיאטת כאסח/
     01 - התכנים.pdf              <- every piece + the calendar, designed
-    02 - טקסטים להעתקה.txt       <- the same text, clean for copy-paste
+    02 - טקסטים להעתקה.docx      <- the same text in Word: bold headings and labels, clean copy-paste
     03 - קבצים מעוצבים/
       00-preview.png             <- all visuals at a glance
       01-רילס-<name>/            cover.png, reel.mp4
@@ -24,7 +24,7 @@ Two things must feel organised: where the files are, and what the chat says. The
 ```
 Use the same folder for every refinement and edit in this conversation. Don't put anything else in it, and don't create it before you have content to save.
 
-**claude.ai (chat, web, app)** - they can't choose a folder; files arrive as downloads. Build everything in a working folder outside the outputs folder, then put exactly these in `/mnt/user-data/outputs/`: `התכנים.pdf`, `קבצים-מעוצבים.zip` (the designed files, with the preview inside), and `תצוגה-מקדימה.png` (show it in the message if the interface displays images).
+**claude.ai (chat, web, app)** - they can't choose a folder; files arrive as downloads. Build everything in a working folder outside the outputs folder, then put exactly these in `/mnt/user-data/outputs/`: `התכנים.pdf`, `טקסטים-להעתקה.docx`, `קבצים-מעוצבים.zip` (the designed files, with the preview inside), and `תצוגה-מקדימה.png` (show it in the message if the interface displays images).
 
 **No file creation at all** (code execution off) - give the full pack in the chat using the piece template below, one piece after another, and add one line at the end: to get a PDF and designed files, turn on "Code execution and file creation" in Settings → Capabilities.
 
@@ -33,9 +33,9 @@ Use the same folder for every refinement and edit in this conversation. Don't pu
 1. Write the pack as Markdown in `pack.md` (in `.work/`), using the PDF pack template below.
 2. Run:
 ```
-python <skill>/scripts/make_pack.py "<.work>/pack.md" --out "<project>/01 - התכנים.pdf" --txt "<project>/02 - טקסטים להעתקה.txt" --handle "@handle" --accent "#hex"
+python <skill>/scripts/make_pack.py "<.work>/pack.md" --out "<project>/01 - התכנים.pdf" --docx "<project>/02 - טקסטים להעתקה.docx" --handle "@handle" --accent "#hex"
 ```
-   (claude.ai: `--out /mnt/user-data/outputs/התכנים.pdf`, no `--txt`.) Use the same accent colour as the designed files.
+   (claude.ai: `--out /mnt/user-data/outputs/התכנים.pdf --docx /mnt/user-data/outputs/טקסטים-להעתקה.docx`.) Use the same accent colour as the designed files.
 3. It prints the PDF path. If it prints `NO_PDF_ENGINE`, there's no browser or converter here: deliver the `.html` it kept (it opens in any browser, Ctrl+P saves a PDF) and say so in one line. Never say a PDF exists unless the script printed its path.
 
 ### The chat message (the only thing in the chat)
@@ -48,7 +48,7 @@ python <skill>/scripts/make_pack.py "<.work>/pack.md" --out "<project>/01 - הת
 
 **הקבצים:**
 - התכנים המלאים: [01 - התכנים.pdf](<path or link>)
-- טקסטים להעתקה: [02 - טקסטים להעתקה.txt](<path>)
+- טקסטים להעתקה (Word): [02 - טקסטים להעתקה.docx](<path>)
 - הקבצים המעוצבים: [03 - קבצים מעוצבים](<folder path>) · <X> תמונות, <Y> סרטונים   (count the PNG/MP4 files to post: slides, posts, frames, covers; not the preview)
 
 | # | תוכן | פורמט | מה מוכן |
@@ -119,7 +119,7 @@ Notes on the template:
 
 ## Refinement delivery
 
-Update `pack.md`, rebuild the PDF and text copy (same names, same place), re-render only the affected designed files. In the chat: the changed text briefly (only what changed), and one line that the files were updated. Don't repeat untouched pieces or the full summary.
+Update `pack.md`, rebuild the PDF and Word file (same names, same place), re-render only the affected designed files. In the chat: the changed text briefly (only what changed), and one line that the files were updated. Don't repeat untouched pieces or the full summary.
 
 ## Control Mode (angles first)
 
