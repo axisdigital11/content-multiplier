@@ -46,6 +46,10 @@ Write labels in the language the user writes to you in. Hebrew labels are shown 
 
 ---
 
+## הקבצים המעוצבים   (Designed files - only if you rendered them; format in design.md)
+
+---
+
 רוצים לשנות משהו? אפשר לבקש שינוי בתוכן ספציפי, בהוק, בטון או בפורמט, בלי לייצר הכל מחדש.
 ```
 

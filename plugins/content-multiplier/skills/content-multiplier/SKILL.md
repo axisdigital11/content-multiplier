@@ -1,6 +1,6 @@
 ---
 name: content-multiplier
-description: Turns one existing piece of content (video or podcast transcript, reel script, article, post, newsletter, PDF/Word doc, lecture notes, a detailed idea, or a readable link) into up to 5 new, distinct, ready-to-publish pieces - reel/TikTok/Shorts scripts, carousels, posts, story sequences, threads, newsletters - in the creator's own voice, plus a short publishing calendar. Use it whenever someone wants to repurpose, recycle, multiply, "get more out of" or turn one piece of content into several, adapt content to other platforms, or asks for posts/reels/carousels based on something they already made. Hebrew triggers - למחזר תוכן, להפוך סרטון לפוסטים, לפרק תוכן, להכפיל תוכן, תוכן מתמלול, רעיונות לתוכן מתוך סרטון/פודקאסט/מאמר, CONTENT MULTIPLIER. Also use it when they only have a video and want content from it - it walks them through getting the text in about a minute. Works in Hebrew (RTL), English and any language. Never invents stories, numbers, clients or results.
+description: Turns one existing piece of content (video or podcast transcript, reel script, article, post, PDF/Word doc, notes, an idea, or a readable link) into up to 5 new, distinct, ready-to-publish pieces - reels, carousels, posts, stories, threads, newsletters - in the creator's own voice, plus a publishing calendar, and designs them as finished files - carousel slides, post images, story frames and text-animated reel videos (PNG/MP4). Use it whenever someone wants to repurpose, recycle, multiply, "get more out of" or turn one piece of content into several, adapt content to other platforms, or asks for posts/reels/carousels based on something they already made. Hebrew triggers - למחזר תוכן, להפוך סרטון לפוסטים, לפרק תוכן, להכפיל תוכן, תוכן מתמלול, רעיונות לתוכן מתוך סרטון/פודקאסט/מאמר, CONTENT MULTIPLIER. Also use it when they only have a video - it helps get the text first. Works in Hebrew (RTL), English and any language. Never invents stories, numbers, clients or results.
 ---
 
 # CONTENT MULTIPLIER
@@ -47,6 +47,7 @@ You need: platforms, formats, how many pieces (1-5, default 5 max), main goal, a
    (ההמלצה שלי: <המלצה ונימוק של חצי שורה>)
 2. מה המטרה המרכזית? חשיפה / מעורבות / עוקבים / אמון ומומחיות / לידים / מכירות / ערך לקהל
 3. כמה תכנים? עד 5 (ברירת מחדל: כמה שיוצא חזק, עד 5)
+4. לעיצוב (לא חובה): שם המשתמש שלכם, וצבע מותג או לוגו
 ```
 
 Then wait. Any answer, even partial or "סע", is enough to proceed. Never ask a second round of questions unless something essential is truly missing (for example, they want leads and you need to know what they're offering).
@@ -69,13 +70,17 @@ Every piece is complete and usable as-is: full recordable script, every slide, e
 
 Run the checklist in `references/quality-control.md` on every piece. Fix what fails. Drop what can't be fixed. Merge or replace pieces that say the same thing. If that leaves fewer pieces than requested, deliver fewer and say why in one line.
 
-### 6. Deliver
+### 6. Design the visuals
 
-Use the structure in `references/output-format.md`: a 1-3 line opener, the pieces, the publishing calendar, a one-line offer for changes. Nothing else.
+The point of the skill is content they can post, not only text. Read `references/design.md` and, wherever you can run code, render the visual pieces as finished files with `scripts/make_creatives.py`: carousel slides, single-image posts, story frames, and for every reel script a cover plus a ready text-animated MP4. The images carry exactly the pack's text. If you can't run code here, skip this step and say in one line how to turn it on.
 
-### 7. Refine
+### 7. Deliver
 
-When the user asks to change something ("תחליף את ההוק ב-3", "make #2 shorter", "turn #4 into a carousel", "more casual"), change only what they asked for and output only the changed piece(s). Keep everything else word-for-word. Update the calendar only if the change affects it (and then show only the updated rows or the updated table).
+Use the structure in `references/output-format.md`: a 1-3 line opener, the pieces, the publishing calendar, the designed files section from `references/design.md` (if you rendered), a one-line offer for changes. Nothing else.
+
+### 8. Refine
+
+When the user asks to change something ("תחליף את ההוק ב-3", "make #2 shorter", "turn #4 into a carousel", "more casual", "תעשה את זה בהיר"), change only what they asked for and output only the changed piece(s). Keep everything else word-for-word. Re-render only the affected files. Update the calendar only if the change affects it (and then show only the updated rows or the updated table).
 
 ## Content integrity (always on, cannot be switched off)
 
@@ -134,7 +139,7 @@ When you ask for the text, don't promise a number of pieces yet ("I'll write 5 p
 
 ## Exports
 
-By default everything is in the chat, ready to copy. On request:
+By default the text is in the chat, ready to copy, and the designed files are delivered as described in `references/design.md`. On request:
 - **Markdown** → one clean block or file.
 - **CSV of the calendar** → in a code block, or a .csv file if you can create files.
 - **Word / PDF** → only if this environment can actually create files; otherwise give clean Markdown and say they can paste it into Docs/Word.
@@ -150,5 +155,7 @@ If the user asks to save their style ("תשמור את הסגנון שלי", "vo
 - `references/platforms.md` - per-platform and per-format writing rules, hooks, CTAs (including keyword/ManyChat CTAs). Read the relevant sections.
 - `references/quality-control.md` - the 10-question check and integrity edge cases. Read every run before delivering.
 - `references/output-format.md` - exact delivery template, calendar, Voice Card, export formats. Read every run.
+- `references/design.md` - rendering the pack into finished PNG/MP4 creatives: when it's possible, the spec format, text limits, choosing the look, delivering files. Read every run where you can run code.
+- `scripts/make_creatives.py` - the renderer (Python + Pillow; ffmpeg for reels). Run it, don't read it.
 - `references/local-transcription.md` - turning a video/audio file into text on the user's own computer (only where you can run commands, e.g. Claude Code). Read only when a video/audio file comes up.
 - `examples/examples.md` - worked examples showing the quality bar. Skim before the first delivery in a conversation.

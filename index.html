@@ -87,19 +87,23 @@
   footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);text-align:center}
   footer b{color:var(--ink)}
   @media (min-width:560px){ .choose{grid-template-columns:1fr 1fr} }
+  .gallery{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;margin:12px 0 6px}
+  .gallery figure{margin:0;flex:0 0 auto;scroll-snap-align:start;text-align:center}
+  .gallery img,.gallery video{display:block;height:300px;width:auto;border-radius:12px;border:1px solid var(--line);background:#ddd}
+  .gallery figcaption{font-size:13px;color:#6b665e;margin-top:6px}
 </style>
 </head>
 <body>
 <main class="wrap">
 
-  <div class="brand">CONTENT MULTIPLIER · v1.0</div>
+  <div class="brand">CONTENT MULTIPLIER · v1.2</div>
   <h1>תוכן אחד.<br>חמש הזדמנויות חדשות.</h1>
-  <p class="tagline">סקיל חינמי ל-Claude שלוקח סרטון, פוסט, מאמר או פודקאסט שכבר יצרתם, והופך אותו לעד 5 תכנים חדשים ומוכנים לפרסום. בקול שלכם, בלי להמציא כלום.</p>
+  <p class="tagline">סקיל חינמי ל-Claude שלוקח סרטון, פוסט, מאמר או פודקאסט שכבר יצרתם, והופך אותו לעד 5 תכנים חדשים בקול שלכם. ולא רק טקסט: קרוסלות, פוסטים, סטוריז ורילס מעוצבים, מוכנים להעלאה. בלי להמציא כלום.</p>
 
   <div class="hero" aria-hidden="true">
     <div class="src">תוכן אחד<small>סרטון · פוסט · מאמר</small></div>
     <div class="arrow">←</div>
-    <div class="outs"><span>רילס</span><span>קרוסלה</span><span>פוסט</span><span>סטוריז</span><span>+ לוח פרסום</span></div>
+    <div class="outs"><span>רילס</span><span>קרוסלה</span><span>פוסט</span><span>סטוריז</span><span>+ קבצים מעוצבים</span><span>+ לוח פרסום</span></div>
   </div>
 
   <h3 style="margin-top:0">איפה אתם משתמשים ב-Claude?</h3>
@@ -139,6 +143,7 @@
       <li><b>איכות לפני כמות.</b> אם יש בחומר רק 3 תכנים טובים, תקבלו 3, עם הסבר.</li>
       <li><b>שקוף.</b> כל דבר שהוא הוסיף מעצמו מסומן לכם לבדיקה.</li>
       <li><b>עברית טבעית</b>, עם הסלנג והביטויים שלכם. עובד גם באנגלית ובכל שפה.</li>
+      <li><b>מעוצב ומוכן להעלאה.</b> כל קרוסלה יוצאת כשקופיות PNG, פוסט כתמונה, סטורי כפריימים, ולכל רילס יש קאבר וגרסת טקסט מונפש מוכנה (MP4). בשם המשתמש ובצבעים שלכם.</li>
     </ul>
   </section>
 
@@ -148,7 +153,7 @@
     <p>מתאים ל-claude.ai ולאפליקציית Claude במחשב. עובד גם בחשבון החינמי.</p>
 
     <a class="btn" href="content-multiplier.zip" download>⬇ הורדת הסקיל (ZIP)</a>
-    <div class="sub">קובץ קטן, 25KB. <b>לא צריך לפתוח אותו</b>, מעלים אותו כמו שהוא.</div>
+    <div class="sub">קובץ קטן, 125KB. <b>לא צריך לפתוח אותו</b>, מעלים אותו כמו שהוא.</div>
 
     <div class="note"><b>פתחתם מהאינסטגרם?</b> ההורדה לפעמים לא עובדת בתוך האינסטגרם. לחצו על שלוש הנקודות למעלה, בחרו "פתיחה בדפדפן", ואז הורידו. הכי נוח לעשות את ההתקנה מהמחשב.</div>
 
@@ -208,6 +213,7 @@ claude plugin install content-multiplier@axis-skills</pre></div>
     <ol class="steps">
       <li><b>סבב שאלות אחד.</b> הוא ישאל 2-3 שאלות קצרות: לאיזו פלטפורמה, למי התוכן, ומה המטרה. לא בא לכם לענות? כתבו <b>"סע"</b> והוא יבחר לבד.</li>
       <li><b>כתיבה.</b> הוא מנתח את התוכן ומוציא עד 5 תכנים שונים, כל אחד מזווית אחרת.</li>
+      <li><b>עיצוב.</b> הוא מעצב את התכנים הוויזואליים וגם נותן לכם קובץ ZIP אחד עם הכל. רוצים בצבעי המותג? כתבו את שם המשתמש וקוד צבע, או צרפו לוגו.</li>
       <li><b>תיקונים.</b> אפשר לבקש שינוי בתוכן אחד בלי לייצר הכל מחדש.</li>
     </ol>
 
@@ -223,6 +229,8 @@ claude plugin install content-multiplier@axis-skills</pre></div>
       <li>"תעשה את ההוק של תוכן 2 יותר פרובוקטיבי"</li>
       <li>"את תוכן 4 תהפוך לטיקטוק"</li>
       <li>"תכתוב יותר כמו שאני מדבר, עם יותר סלנג"</li>
+      <li>"תעצב את הכל בבהיר" או "בצבע #1FAA59"</li>
+      <li>"בשקופית 3 תקצר את הטקסט ותעצב מחדש"</li>
       <li>"תייצא לי את לוח הפרסום ל-CSV"</li>
     </ul>
 
@@ -243,7 +251,25 @@ claude plugin install content-multiplier@axis-skills</pre></div>
       <tr><td>הערות הפקה</td><td>איך לצלם, לעצב ומתי לפרסם</td></tr>
       <tr><td>תוספות לבדיקה</td><td>כל מה שהוא הוסיף מעצמו, מסומן</td></tr>
     </table>
-    <p>ובסוף: <b>לוח פרסום</b> מסודר לפי ימים.</p>
+    <p>ובסוף: <b>לוח פרסום</b> מסודר לפי ימים, ו<b>הקבצים המעוצבים</b>:</p>
+    <table>
+      <tr><th>תוכן</th><th>קבצים</th></tr>
+      <tr><td>קרוסלה</td><td>כל השקופיות, PNG בגודל של אינסטגרם (1080x1350)</td></tr>
+      <tr><td>פוסט תמונה</td><td>תמונה מעוצבת: ציטוט, מספר או טיפ</td></tr>
+      <tr><td>סטוריז</td><td>כל הפריימים (1080x1920), עם מקום לסטיקרים</td></tr>
+      <tr><td>רילס</td><td>קאבר לסרטון שתצלמו, וגם סרטון טקסט מונפש MP4 שמעלים כמו שהוא (מוזיקה מוסיפים באינסטגרם)</td></tr>
+    </table>
+    <h3>ככה זה נראה</h3>
+    <p>דוגמה אמיתית שהסקיל הוציא מתמלול של רילס אחד, בצבע מותג ירוק (התוכן עצמו בדיוני, לבדיקה):</p>
+    <div class="gallery">
+      <figure><video src="examples/reel.mp4" poster="examples/reel-cover.jpg" autoplay muted loop playsinline></video><figcaption>רילס מונפש</figcaption></figure>
+      <figure><img src="examples/carousel-1.jpg" alt="שקופית פתיחה של קרוסלה" loading="lazy"><figcaption>קרוסלה · פתיחה</figcaption></figure>
+      <figure><img src="examples/carousel-3.jpg" alt="שקופית תוכן של קרוסלה" loading="lazy"><figcaption>קרוסלה · נקודה</figcaption></figure>
+      <figure><img src="examples/carousel-6.jpg" alt="שקופית סיום של קרוסלה" loading="lazy"><figcaption>קרוסלה · סיום</figcaption></figure>
+      <figure><img src="examples/post.jpg" alt="פוסט ציטוט מעוצב" loading="lazy"><figcaption>פוסט</figcaption></figure>
+      <figure><img src="examples/story.jpg" alt="פריים של סטורי" loading="lazy"><figcaption>סטורי</figcaption></figure>
+    </div>
+    <div class="note"><b>חשוב לדעת:</b> הסקיל לא מצלם אתכם ולא מייצר תמונות AI. הרילס המוכן הוא סרטון טקסט מונפש. את התסריט לסרטון עם הפנים שלכם הוא כותב, ואת הצילום עושים אתם.</div>
   </section>
 
   <!-- 06 -->
@@ -254,6 +280,7 @@ claude plugin install content-multiplier@axis-skills</pre></div>
       <li><b>יותר חומר = יותר תכנים.</b> משפט אחד ייתן 1-3 תכנים. סרטון של דקה וחצי ייתן 5.</li>
       <li><b>תשאירו את הסלנג בתמלול.</b> ככה הוא לומד איך אתם באמת מדברים.</li>
       <li><b>תעברו על "תוספות לבדיקה"</b> לפני שאתם מפרסמים. זה לוקח 10 שניות.</li>
+      <li><b>תנו לו את שם המשתמש וצבע המותג</b> כבר בהודעה הראשונה, וכל הקבצים יצאו בסגנון שלכם.</li>
       <li><b>תוכן של מישהו אחר</b> (פודקאסט עם אורח, למשל)? כתבו את זה, והוא ייחס את הסיפורים לאדם הנכון.</li>
     </ul>
   </section>
@@ -267,6 +294,7 @@ claude plugin install content-multiplier@axis-skills</pre></div>
       <tr><td>ההעלאה נכשלת</td><td>העלו את קובץ ה-ZIP כמו שהוא, בלי לפתוח אותו ובלי לשנות לו את השם.</td></tr>
       <tr><td>הוא לא משתמש בסקיל</td><td>פתחו צ'אט חדש, וכתבו "תפעיל את CONTENT MULTIPLIER".</td></tr>
       <tr><td>הוא מבקש טקסט ולא מקבל את הסרטון</td><td>באתר ובאפליקציה זה תקין, Claude לא שומע סרטונים. תמללו ב-Gemini <a href="#video">ככה</a>. ב-Claude Code הוא יכול לתמלל לבד.</td></tr>
+      <tr><td>קיבלתי רק טקסט, בלי קבצים מעוצבים</td><td>באתר ובאפליקציה: הדליקו את <span class="path">Code execution and file creation</span> ובקשו "תעצב את התכנים". ב-Claude Code צריך Python במחשב, והוא יציע להתקין אם חסר.</td></tr>
       <tr><td>ההורדה לא עובדת בטלפון</td><td>פתחו את הדף בדפדפן (שלוש נקודות ← "פתיחה בדפדפן"), או מהמחשב.</td></tr>
       <tr><td>ב-Claude Code הפקודה לא מוכרת</td><td>עדכנו את Claude Code לגרסה האחרונה, ונסו שוב.</td></tr>
     </table>
@@ -274,7 +302,7 @@ claude plugin install content-multiplier@axis-skills</pre></div>
   </section>
 
   <footer>
-    <b>CONTENT MULTIPLIER</b> · נבנה על ידי <b>Dolev Harush | AXIS</b> · גרסה 1.0<br>
+    <b>CONTENT MULTIPLIER</b> · נבנה על ידי <b>Dolev Harush | AXIS</b> · גרסה 1.2<br>
     הסקיל חינמי. התוכן שאתם מדביקים נשאר בשיחה שלכם עם Claude, והסקיל לא שולח אותו לשום מקום.
   </footer>
 </main>
