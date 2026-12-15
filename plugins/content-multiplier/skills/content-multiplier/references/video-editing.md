@@ -41,8 +41,9 @@ The elements (use what fits the video, skip the rest):
 | `chapters` | a pill under the captions: "01 מקצועיות" | when the video has parts (tips, steps, "1, 2, 3"), or sections ("מי אני") |
 | `cards` | full-screen cut-aways (they cover the camera) | 3-5 per minute of video, on the moments a picture explains best |
 | `lower` | name tag with a line | when they introduce themselves |
-| `emphasis` | camera shake, optional black-and-white | 1-2 times: the hardest-hitting line ("הוא לא קיים") |
-| `end_card` | name, a line, and a follow button that gets clicked | always, unless they say no |
+| `emphasis` | the picture turns black-and-white for a moment (no screen shakes: they look cheap) | 1-2 times: the hardest-hitting line ("הוא לא קיים") |
+| `end_card` | name, a line, and a "+ עקבו" button that a cursor clicks and turns into "עוקבים ✓" | always, unless they say no |
+| `cover` | the cover image: `{"text": "...", "at": 0.2}` | optional: by default the cover uses the hook text and a calm moment (see step 6) |
 
 Card types:
 - `list`: title + rows that slide in at the moment each item is said (up to 6), optional icon per row.
@@ -70,7 +71,7 @@ Example (shortened, from a real 70-second reel):
   "chips": [{"end": 16.0, "items": [[10.9, "ליווי", "check"], [11.96, "שירותים", "check"], [12.9, "מענה", "check"]]}],
   "chapters": [{"at": 8.2, "end": 16.4, "num": "01", "text": "מקצועיות"}, {"at": 36.3, "end": 59.2, "text": "מי אני"}],
   "lower": [{"at": 36.45, "end": 38.05, "text": "דולב הרוש"}],
-  "emphasis": [{"at": 24.92, "end": 26.0, "shake": true, "mono": true}],
+  "emphasis": [{"at": 24.92, "end": 26.0}],
   "end_card": {"name": "דולב הרוש", "sub": "עוד תוכן לבעלי עסקים"}
 }
 ```
@@ -84,11 +85,13 @@ Rules of good taste (this is what makes it look edited by a person, not a templa
 - Texts on graphics are short and in their words. Hebrew stays Hebrew; numbers as digits.
 - Optional keys: `"zoom": false` (no camera moves, e.g. a calm/emotional video), `"sfx": false` (no sound effects), `"sfx": [[12.3, "riser"]]` to add a sound (pop, click, click-soft, whoosh, whoosh-short, impact, chime, riser, sparkle). Graphics already get matching sounds automatically.
 
+Built-in taste you don't need to set: scenes change with a soft ~0.3 s fade, never a white flash or a hard jump; when one card follows another, the new one fades in over the old one so the camera never peeks in between. No series numbering ("02 / 09") unless they say the video is part of a series.
+
 ### 4. Check before rendering (fast)
 ```
 python <skill>/scripts/edit_video.py render --work "<work>" --accent "#hex" --frames 1.5,6,9,24,48
 ```
-Saves stills of those moments to `<work>/snaps/` (a few seconds, no full render). If you can view images, look at them: text readable, nothing cut off, nothing covering the face or the bottom app buttons, the right graphic at the right moment. Fix the plan and check again.
+Saves stills of those moments to `<work>/snaps/`, plus the cover as `snaps/cover.png` (a few seconds, no full render). If you can view images, look at them: text readable, nothing cut off, nothing covering the face or the bottom app buttons, the right graphic at the right moment. Fix the plan and check again.
 
 ### 5. Render
 ```
@@ -104,7 +107,9 @@ The voice is levelled to Instagram's loudness (-14 LUFS) and the sounds sit unde
 If they gave a video without a pack from this conversation, ask once where to save (same default as the pack: a `CONTENT MULTIPLIER` folder on the Desktop) and make a project folder the same way.
 
 ### 6. Deliver (short)
-A link to the video and its cover (`<name>-cover.png`), one line on what was done ("חתכתי 6 שניות של שקטים, 14 הנפשות, 4 כרטיסים, אפקטים קוליים"), and what they still add in the app: music / a trending sound (keep it low under the voice), and the cover choice. Mention that captions came from automatic transcription and were checked, and list any word you weren't sure about.
+A link to the video and its cover (`<name> - קאבר.png`, or `<name> - cover.png` in English), one line on what was done ("חתכתי 6 שניות של שקטים, 14 הנפשות, 4 כרטיסים, אפקטים קוליים"), and what they still add in the app: music / a trending sound (keep it low under the voice), and the cover choice. Mention that captions came from automatic transcription and were checked, and list any word you weren't sure about.
+
+Every edited video ships with its cover, made automatically after the render: a real, sharp frame (2160x3840) from a calm moment where the mouth is closed, before the first word, after the last, or the longest pause, never a mid-word or forced-smile frame, because those look fake. The text sits on the body with a soft shade from below: a big first line (a number in gold), then up to two smaller lines with key words in gold, all inside Instagram's 4:5 grid crop. Look at it before you deliver. If the face looks odd, pick another calm moment with `"cover": {"at": <seconds>}` in the plan and render again; to change the words, `"cover": {"text": "..."}`.
 
 Offer one round of changes in plain words ("תוריד את הכרטיס של הגרף", "יותר זום", "בלי אפקטים קוליים"): change the plan, check frames, render again.
 

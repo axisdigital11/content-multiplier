@@ -237,7 +237,7 @@ def cmd_prepare(a):
     cut = os.path.join(a.work, "cut.mp4")
     code, _, err = run([ff, "-hide_banner", "-loglevel", "error", "-y", "-i", src,
                         "-filter_complex", vf + ";" + af, "-map", "[v]", "-map", "[a]",
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-bf", "0", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", cut])
     if code != 0:
         die("cutting failed: " + err[-600:])
@@ -282,6 +282,9 @@ def e_expo(p):
 def e_back(p, s=1.7):
     c3 = s + 1
     return 1 + c3 * (p - 1) ** 3 + s * (p - 1) ** 2
+
+
+FADE = 0.3  # soft scene change
 
 
 def mixc(a, b, t):
@@ -699,7 +702,7 @@ class Edit:
         hk = self.hook
         if not hk or t >= self.hook_end:
             return
-        fade = clamp((self.hook_end - t) / 0.12)
+        fade = clamp((self.hook_end - t) / FADE)
         band = self.hook_band if fade > 0.99 else scaled(self.hook_band, 1.0, fade)
         paste(cv, band, 0, int(H * 0.4))
         for i, tok in enumerate(hk["toks"]):
@@ -1120,29 +1123,21 @@ class Edit:
 
     # ------------------------------------------------------------------ emphasis
     def _emphasis(self, raw):
+        """The strongest line: the picture turns black-and-white (no screen shakes, by design)."""
         self.emph = []
         for e in raw or []:
             at = num(e.get("at"))
             if at is None:
                 continue
             end = num(e.get("end"), at + 0.8)
-            self.emph.append(dict(at=at, end=end, shake=e.get("shake", True), mono=bool(e.get("mono", False))))
-            if e.get("shake", True):
-                self.sfx.append((at, "impact"))
+            self.emph.append(dict(at=at, end=end))
+            self.sfx.append((at, "impact"))
 
-    def shake(self, t):
+    def mono_amount(self, t):
         for e in self.emph:
-            if e["shake"] and e["at"] <= t < e["at"] + 0.2:
-                r = t - e["at"]
-                keys = [(0, 0, 0), (0.05, -14, 9), (0.11, 11, -7), (0.19, 0, 0)]
-                for (t0, x0, y0), (t1, x1, y1) in zip(keys, keys[1:]):
-                    if t0 <= r <= t1:
-                        q = (r - t0) / (t1 - t0)
-                        return x0 + (x1 - x0) * q, y0 + (y1 - y0) * q
-        return 0.0, 0.0
-
-    def mono(self, t):
-        return any(e["mono"] and e["at"] <= t < e["end"] for e in self.emph)
+            if e["at"] <= t < e["end"]:
+                return min(prog(t, e["at"], 0.15), clamp((e["end"] - t) / 0.2))
+        return 0.0
 
     # ------------------------------------------------------------------ end card
     def _end_card(self, spec):
@@ -1160,7 +1155,7 @@ class Edit:
         if sub is None:
             sub = handle if handle and handle != name else ""
         btn = spec.get("button") or ("עקבו" if rtl else "Follow")
-        done = spec.get("done") or ("במעקב" if rtl else "Following")
+        done = spec.get("done") or ("עוקבים" if rtl else "Following")
         e = dict(seconds=clamp(num(spec.get("seconds"), 3.2), 1.5, 6.0))
         e["name"] = line_sprite(f, name, 140, 900, INK, max_w=W - 120, min_size=60).im
         e["sub"] = line_sprite(f, sub, 52, 700, L.deep, max_w=W - 140).im if sub else None
@@ -1222,27 +1217,18 @@ class Edit:
         return cv
 
     # ------------------------------------------------------------------ one frame
-    def compose(self, frame, t):
-        if self.end and t >= self.dur:
-            return self.draw_end(t).convert("RGB")
-        card = self.card_at(t)
-        if card is not None:
-            cv = self.draw_card(card, t)
-            if card["captions"]:
-                self.draw_captions(cv, t, "dark")
-            return cv.convert("RGB")
+    def video_layer(self, frame, t):
         z = self.zoom(t)
-        dx, dy = self.shake(t)
-        if dx or dy:
-            z = max(z, 1.04)
         if z > 1.001:
             cw, ch = W / z, H / z
             ox, oy = W * 0.5, H * 0.32
-            left = clamp(ox - ox / z + dx / z, 0, W - cw)
-            top = clamp(oy - oy / z + dy / z, 0, H - ch)
+            left = clamp(ox - ox / z, 0, W - cw)
+            top = clamp(oy - oy / z, 0, H - ch)
             frame = frame.resize((W, H), Image.BILINEAR, box=(left, top, left + cw, top + ch))
-        if self.mono(t):
-            frame = ImageOps.grayscale(frame).point(lambda v: int(v * 0.8)).convert("RGB")
+        m = self.mono_amount(t)
+        if m > 0.01:
+            gray = ImageOps.grayscale(frame).point(lambda v: int(v * 0.8)).convert("RGB")
+            frame = gray if m >= 0.99 else Image.blend(frame, gray, m)
         cv = frame.convert("RGBA")
         cv.alpha_composite(self.vign, (0, self.vign_y))
         self.draw_hook(cv, t)
@@ -1251,11 +1237,99 @@ class Edit:
             self.draw_captions(cv, t, "light")
         return cv.convert("RGB")
 
-    def cover_time(self):
-        if self.hook:
-            return clamp(max(self.hook["times"]) + 0.4, 0.3, self.hook_end - 0.15)
-        return min(1.0, self.dur / 2)
+    def card_layer(self, c, t):
+        cv = self.draw_card(c, t)
+        if c["captions"]:
+            self.draw_captions(cv, t, "dark")
+        return cv.convert("RGB")
 
+    def _neighbour(self, c, before):
+        """The card that touches this one (ends where it starts, or starts where it ends)."""
+        for o in self.cards:
+            if o is c:
+                continue
+            if before and abs(o["end"] - c["at"]) < 0.08:
+                return o
+            if not before and abs(o["at"] - c["end"]) < 0.08:
+                return o
+        return None
+
+    def compose(self, frame, t):
+        """Scenes change with a soft ~0.3 s fade. Animation -> animation: the new one fades in OVER the
+        old one, which stays full underneath, so the camera never peeks between them."""
+        if self.end and t >= self.dur:
+            img = self.draw_end(t).convert("RGB")
+            p = prog(t, self.dur, FADE)
+            if p < 1:
+                img = Image.blend(self.compose(frame, self.dur - 0.001), img, e_out(p))
+            return img
+        c = self.card_at(t)
+        if c is None:
+            return self.video_layer(frame, t)
+        img = self.card_layer(c, t)
+        p_in = prog(t, c["at"], FADE)
+        if p_in < 1:
+            prev = self._neighbour(c, before=True)
+            under = self.card_layer(prev, t) if prev else self.video_layer(frame, t)
+            img = Image.blend(under, img, e_out(p_in))
+        if not self._neighbour(c, before=False) and not (self.end and c["end"] >= self.dur - 0.05):
+            p_out = clamp((c["end"] - t) / FADE)
+            if p_out < 1:
+                img = Image.blend(self.video_layer(frame, t), img, p_out)
+        return img
+
+    # ------------------------------------------------------------------ cover
+    def cover_spot(self):
+        """A calm moment, mouth closed: before the first word or after the last (best), else the longest pause."""
+        w, card_free = self.words, lambda t: not any(c["at"] <= t < c["end"] for c in self.cards)
+        if w:
+            if w[0]["s"] >= 0.12 and card_free(w[0]["s"] * 0.3):
+                return max(0.04, w[0]["s"] * 0.3)
+            tail = self.dur - w[-1]["e"]
+            if tail >= 0.15 and card_free(w[-1]["e"] + tail * 0.7):
+                return w[-1]["e"] + tail * 0.7
+        gaps = [(y["s"] - x["e"], (x["e"] + y["s"]) / 2) for x, y in zip(w, w[1:]) if y["s"] - x["e"] >= 0.2]
+        gaps = [g for g in gaps if card_free(g[1])]
+        return max(gaps)[1] if gaps else min(0.1, self.dur / 2)
+
+    def cover_image(self, frame2x, text):
+        """2160x3840 cover: a real frame, text on the body (big first line, two smaller lines, key words
+        in gold), soft shade from below, everything inside the 4:5 grid crop."""
+        k = 2
+        cv = frame2x.convert("RGBA")
+        cv.alpha_composite(vgrad_alpha(W * k, int(H * k * 0.5), [(0, 0), (0.35, 0.35), (1, 0.62)]), (0, int(H * k * 0.5)))
+        toks = words_of(text or "")
+        if not toks:
+            return cv.convert("RGB")
+        f, L = self.fonts, self.L
+        big_first = bool(re.fullmatch(r"[\d.,%+₪$€]+", toks[0]["t"]))
+        head = toks[:2] if (big_first and len(toks) > 1) else toks[:1]
+        rest = toks[len(head):]
+        sh = 0.55
+        lines = []
+        if big_first and len(head) == 2:
+            a_ = line_sprite(f, [dict(head[0], a=False)], 230 * k, 900, L.gold, shadow=sh).im
+            b_ = line_sprite(f, [dict(head[1], a=False)], 150 * k, 900, WHITE, shadow=sh, max_w=W * k - 560 * k).im
+            gap = -80 * k
+            row = Image.new("RGBA", (a_.width + b_.width + gap, max(a_.height, b_.height)), (0, 0, 0, 0))
+            first, second = (b_, a_) if self.rtl else (a_, b_)
+            row.alpha_composite(first, (0, (row.height - first.height) // 2))
+            row.alpha_composite(second, (first.width + gap, (row.height - second.height) // 2))
+            lines.append(row)
+        else:
+            lines.append(line_sprite(f, head, 170 * k, 900, WHITE, L.gold, shadow=sh, max_w=W * k - 160 * k).im)
+        if rest:
+            blk = block_sprite(f, " ".join(("*%s*" % t["t"]) if t["a"] else t["t"] for t in rest),
+                               96 * k, 56 * k, W * k - 170 * k, 2, 900, WHITE, L.gold, shadow=sh, lh=1.18)
+            lines.append(blk)
+        gap = -40 * k
+        total = sum(im.height for im in lines) + gap * (len(lines) - 1)
+        top = clamp(1270 * k - total / 2, 300 * k, 1620 * k - total)  # inside the grid crop (285-1635)
+        y = top
+        for im in lines:
+            cv.alpha_composite(im, (int((W * k - im.width) / 2), int(y)))
+            y += im.height + gap
+        return cv.convert("RGB")
 
 # =========================================================================== render
 def load_words(work, segs):
@@ -1322,9 +1396,31 @@ def read_frame_at(ff, cut, t):
     return Image.frombytes("RGB", (W, H), p.stdout[:W * H * 3])
 
 
-def cmd_frames(a, ff, cut, ed):
+def make_cover(ff, cut, ed, plan, path):
+    """Sharp 2160x3840 cover from a calm real frame (no B-frames in cut.mp4; 2x lanczos + light unsharp)."""
+    spec = plan.get("cover") if isinstance(plan.get("cover"), dict) else {}
+    hook = plan.get("hook")
+    hook_text = hook.get("text") if isinstance(hook, dict) else hook
+    text = spec.get("text") or hook_text or ed.a.hook or ""
+    t = num(spec.get("at"), None)
+    t = ed.cover_spot() if t is None else clamp(t, 0, ed.dur - 0.05)
+    p = subprocess.run([ff, "-hide_banner", "-loglevel", "error", "-ss", f"{t:.3f}", "-i", cut, "-frames:v", "1",
+                        "-vf", "format=rgb48le,scale=2160:3840:flags=lanczos+accurate_rnd+full_chroma_int,"
+                               "unsharp=5:5:0.55:5:5:0,format=rgb24",
+                        "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    size = 2 * W * 2 * H * 3
+    if len(p.stdout) < size:
+        warn("cover: could not read a frame")
+        return None
+    frame = Image.frombytes("RGB", (2 * W, 2 * H), p.stdout[:size])
+    ed.cover_image(frame, text).save(path)
+    return path
+
+
+def cmd_frames(a, ff, cut, ed, plan):
     out_dir = os.path.join(a.work, "snaps")
     os.makedirs(out_dir, exist_ok=True)
+    cover = make_cover(ff, cut, ed, plan, os.path.join(out_dir, "cover.png"))
     times = [float(x) for x in a.frames.split(",") if x.strip()]
     paths, thumbs = [], []
     for t in times:
@@ -1338,13 +1434,13 @@ def cmd_frames(a, ff, cut, ed):
         sheet.paste(im, (3 + i * 276, 3))
     sp = os.path.join(out_dir, "frames-sheet.png")
     sheet.save(sp)
-    print(json.dumps(dict(frames=paths, sheet=sp, warnings=WARN), ensure_ascii=False, indent=2))
+    print(json.dumps(dict(frames=paths, sheet=sp, cover=cover, warnings=WARN), ensure_ascii=False, indent=2))
 
 
 def cmd_render(a):
     ff, cut, ed, plan = build_edit(a)
     if a.frames:
-        return cmd_frames(a, ff, cut, ed)
+        return cmd_frames(a, ff, cut, ed, plan)
     total = ed.total
     # voice: clean low rumble, even out, -14 LUFS (Instagram level), padded to the end card
     voice = os.path.join(a.work, "voice.wav")
@@ -1368,7 +1464,7 @@ def cmd_render(a):
             fh.write(sfx.mix_track(events, total, a.sfx_volume))
     out = os.path.abspath(a.out or os.path.join(a.work, "final.mp4"))
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    cover_path = os.path.splitext(out)[0] + "-cover.png"
+    cover_path = os.path.splitext(out)[0] + (" - קאבר.png" if ed.rtl else " - cover.png")
     enc_cmd = [ff, "-hide_banner", "-loglevel", "error", "-y",
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", voice]
     if use_sfx:
@@ -1384,7 +1480,6 @@ def cmd_render(a):
     enc = subprocess.Popen(enc_cmd, stdin=subprocess.PIPE)
     size = W * H * 3
     n_total = int(math.ceil(total * FPS))
-    cover_n = int(ed.cover_time() * FPS)
     last = Image.new("RGB", (W, H), (0, 0, 0))
     video_open = True
     try:
@@ -1397,8 +1492,6 @@ def cmd_render(a):
                 else:
                     last = Image.frombytes("RGB", (W, H), buf)
             img = ed.compose(last, t)
-            if n == cover_n:
-                img.save(cover_path)
             enc.stdin.write(img.tobytes())
     finally:
         enc.stdin.close()
@@ -1411,6 +1504,7 @@ def cmd_render(a):
             os.remove(pth)
     if enc.returncode != 0 or not os.path.exists(out):
         die("rendering failed")
+    make_cover(ff, cut, ed, plan, cover_path)
     print(json.dumps(dict(final=out, cover=cover_path, seconds=round(total, 2),
                           camera_moves=len(ed.points), caption_pages=len(ed.pages), cards=len(ed.cards),
                           punch_boxes=len(ed.punches), chips=sum(len(g["items"]) for g in ed.chips),

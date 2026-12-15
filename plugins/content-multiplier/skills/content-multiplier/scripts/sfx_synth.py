@@ -97,11 +97,12 @@ def impact():
 
 def chime():
     n, out = _n(1.0), []
-    parts = [(1318.5, 1.0, 0.55), (1975.5, 0.5, 0.38), (2637.0, 0.28, 0.22), (3951.0, 0.12, 0.12)]
+    # soft and low (no sharp highs): a warm bell, gentle attack, long soft tail
+    parts = [(659.3, 1.0, 0.6), (987.8, 0.45, 0.45), (1318.5, 0.18, 0.3)]
     for i in range(n):
         t = i / SR
         v = sum(a * math.sin(2 * math.pi * f * t) * math.exp(-t / d) for f, a, d in parts)
-        out.append(v * (1 - math.exp(-t / 0.002)))
+        out.append(v * (1 - math.exp(-t / 0.012)))
     return _norm(out)
 
 
@@ -125,13 +126,13 @@ def sparkle():
     out = [0.0] * n
     for k in range(7):
         start = _n(rnd.uniform(0, 0.32))
-        f = rnd.uniform(2600, 5200)
-        for i in range(_n(0.12)):
+        f = rnd.uniform(1100, 2300)  # soft "magic", no piercing highs
+        for i in range(_n(0.2)):
             j = start + i
             if j >= n:
                 break
             t = i / SR
-            out[j] += math.sin(2 * math.pi * f * t) * math.exp(-t / 0.03) * (0.9 - k * 0.08)
+            out[j] += math.sin(2 * math.pi * f * t) * (1 - math.exp(-t / 0.01)) * math.exp(-t / 0.06) * (0.9 - k * 0.08)
     return _norm(out)
 
 
@@ -141,7 +142,7 @@ SOUNDS = {
 }
 # loudness of each sound against a voice normalised to -14 LUFS (peak, 0-1)
 LEVEL = {"pop": 0.30, "click": 0.30, "click-soft": 0.24, "whoosh": 0.22, "whoosh-short": 0.18,
-         "impact": 0.50, "chime": 0.20, "riser": 0.16, "sparkle": 0.16}
+         "impact": 0.42, "chime": 0.13, "riser": 0.14, "sparkle": 0.10}
 
 
 def sound(name):

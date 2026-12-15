@@ -1,7 +1,7 @@
 {
   "name": "content-multiplier",
   "description": "One piece of content. Five new opportunities. Turns one piece of content into up to 5 ready-to-publish pieces in your own voice, designed as ready PNG/MP4 creatives, plus a publishing calendar. In Claude Code it also edits the video you film (jump cuts, captions, hook title).",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "author": {
     "name": "Dolev Harush | AXIS"
   }
